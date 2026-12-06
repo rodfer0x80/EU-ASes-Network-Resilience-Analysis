@@ -467,7 +467,8 @@ def communities(g, p2c, bgp, out, quick):
         ax.set_title(title)
         return im
 
-    fig, axs = plt.subplots(1, 2, figsize=(9.4, 4.0))
+    # wspace leaves room for the right panel's row labels (C1 (2066), ...) between the two heatmaps
+    fig, axs = plt.subplots(1, 2, figsize=(10.0, 4.0), gridspec_kw={"wspace": 0.42})
     heat(g, full_best, axs[0], "Louvain on the full graph")
     im = heat(L, p2c_best, axs[1], "Louvain on transit links only (p2c)")
     fig.colorbar(im, ax=axs, shrink=0.8, label="Share of the community")
