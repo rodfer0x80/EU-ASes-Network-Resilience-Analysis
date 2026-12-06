@@ -1,0 +1,630 @@
+{
+ "n-nodes": {
+  "section": "Abstract",
+  "text": "We build the AS-level graph of the EU, the EEA, the UK and Switzerland from the October 2026 CAIDA relationship data ([17,599] ASes and 203,806 links) and ask how it is organised and how well it survives failures and attacks."
+ },
+ "n-edges": {
+  "section": "Abstract",
+  "text": "We build the AS-level graph of the EU, the EEA, the UK and Switzerland from the October 2026 CAIDA relationship data (17,599 ASes and [203,806] links) and ask how it is organised and how well it survives failures and attacks."
+ },
+ "betw-f50": {
+  "section": "Abstract",
+  "text": "The network shrugs off random failures, but removing [1.8%] of the ASes by betweenness halves its giant component."
+ },
+ "lf-no-peering": {
+  "section": "Abstract",
+  "text": "Dropping every peering link leaves [98.6%] of the ASes connected, while losing transit links breaks it up quickly."
+ },
+ "conn-betw-1": {
+  "section": "Abstract",
+  "text": "After removing the top 1% of ASes by betweenness, [41%] of AS pairs are still connected, but only 6% can still route to each other under BGP's valley-free rule."
+ },
+ "vf-betw-1": {
+  "section": "Abstract",
+  "text": "After removing the top 1% of ASes by betweenness, 41% of AS pairs are still connected, but only [6%] can still route to each other under BGP's valley-free rule."
+ },
+ "ext-share": {
+  "section": "Abstract",
+  "text": "We also find that [22%] of the region's ASes buy transit from outside it, and close with a case study of Portugal."
+ },
+ "n-countries": {
+  "section": "Data Acquisition",
+  "text": "The network: 17,599 nodes (ASes from [33] countries plus the \"EU\" code, see Section X) and 203,806 edges, of which 30,472 are provider--customer (p2c) and 173,334 peering (p2p)."
+ },
+ "n-p2c": {
+  "section": "Data Acquisition",
+  "text": "The network: 17,599 nodes (ASes from 33 countries plus the \"EU\" code, see Section X) and 203,806 edges, of which [30,472] are provider--customer (p2c) and 173,334 peering (p2p)."
+ },
+ "n-p2p": {
+  "section": "Data Acquisition",
+  "text": "The network: 17,599 nodes (ASes from 33 countries plus the \"EU\" code, see Section X) and 203,806 edges, of which 30,472 are provider--customer (p2c) and [173,334] peering (p2p)."
+ },
+ "n-region-nodes": {
+  "section": "Data Acquisition",
+  "text": "The in-region graph has [17,640] nodes and we keep its largest connected component (99.8%)."
+ },
+ "share-lcc": {
+  "section": "Data Acquisition",
+  "text": "The in-region graph has 17,640 nodes and we keep its largest connected component ([99.8%])."
+ },
+ "share-mlp": {
+  "section": "Scope and Design Choices",
+  "text": "Why three views of the graph: About [40%] of the peering links are only inferred, and BGP uses peering and transit links very differently."
+ },
+ "n-eu-asns": {
+  "section": "Data Preparation",
+  "text": "The \"EU\" code: RIPE registers [382] AS numbers under \"EU\", a pan-European code rather than a country."
+ },
+ "n-eu": {
+  "section": "Data Preparation",
+  "text": "This took the graph from 17,454 to 17,599 nodes, that is [52] \"EU\" ASes plus 93 ASes that only reach the region through them."
+ },
+ "n-eu-dependent": {
+  "section": "Data Preparation",
+  "text": "This took the graph from 17,454 to 17,599 nodes, that is 52 \"EU\" ASes plus [93] ASes that only reach the region through them."
+ },
+ "n-mlp": {
+  "section": "Data Preparation",
+  "text": "Keeping it showed that [70,187] peering links were never seen in a BGP path."
+ },
+ "median-deg": {
+  "section": "Exploratory Analysis",
+  "text": "The median AS has [2] links and 40% have just one, while the best-connected, AS49544 (i3D.net), has 3,440."
+ },
+ "share-deg1": {
+  "section": "Exploratory Analysis",
+  "text": "The median AS has 2 links and [40%] have just one, while the best-connected, AS49544 (i3D.net), has 3,440."
+ },
+ "max-deg": {
+  "section": "Exploratory Analysis",
+  "text": "The median AS has 2 links and 40% have just one, while the best-connected, AS49544 (i3D.net), has [3,440]."
+ },
+ "share-stubs": {
+  "section": "Exploratory Analysis",
+  "text": "Most ASes ([84%]) have no customers in the region."
+ },
+ "share-no-peers": {
+  "section": "Exploratory Analysis",
+  "text": "These are stubs such as companies, universities and small ISPs, and [74%] of all ASes have no peering at all."
+ },
+ "cust-xmin": {
+  "section": "Exploratory Analysis",
+  "text": "A power law fits the customer degree from k=[6] with \\alpha=1.84\\pm0.03, but a log-normal and a truncated power law fit slightly better (p=0.001)."
+ },
+ "cust-alpha": {
+  "section": "Exploratory Analysis",
+  "text": "A power law fits the customer degree from k=6 with \\alpha=[1.84]\\pm0.03, but a log-normal and a truncated power law fit slightly better (p=0.001)."
+ },
+ "cust-sigma": {
+  "section": "Exploratory Analysis",
+  "text": "A power law fits the customer degree from k=6 with \\alpha=1.84\\pm[0.03], but a log-normal and a truncated power law fit slightly better (p=0.001)."
+ },
+ "cust-ln-p": {
+  "section": "Exploratory Analysis",
+  "text": "A power law fits the customer degree from k=6 with \\alpha=1.84\\pm0.03, but a log-normal and a truncated power law fit slightly better (p=[0.001])."
+ },
+ "deg-ln-R": {
+  "section": "Exploratory Analysis",
+  "text": "For total degree the log-normal wins clearly (R=[-10.1]), because the plateau of the nucleus bends the tail."
+ },
+ "assort-deg": {
+  "section": "Exploratory Analysis",
+  "text": "Clustering, mixing and distances: The network is disassortative (r=[-0.32]), since small ASes connect to big ones rather than to each other, which is how transit works."
+ },
+ "transitivity-gain": {
+  "section": "Exploratory Analysis",
+  "text": "Transitivity is [71%] higher than in the null model, and ASes clearly prefer partners from their own country (assortativity by country 0.28 against 0.01)."
+ },
+ "assort-country": {
+  "section": "Exploratory Analysis",
+  "text": "Transitivity is 71% higher than in the null model, and ASes clearly prefer partners from their own country (assortativity by country [0.28] against 0.01)."
+ },
+ "null-assort-country": {
+  "section": "Exploratory Analysis",
+  "text": "Transitivity is 71% higher than in the null model, and ASes clearly prefer partners from their own country (assortativity by country 0.28 against [0.01])."
+ },
+ "share-3-4-hops": {
+  "section": "Exploratory Analysis",
+  "text": "It is also a small world, with [84%] of AS pairs 3 or 4 hops apart."
+ },
+ "nucleus-size": {
+  "section": "Exploratory Analysis",
+  "text": "Right: countries of the [411] ASes in the nucleus (k=406).} \\label{fig:kcore} \\end{figure*}"
+ },
+ "k-max": {
+  "section": "Exploratory Analysis",
+  "text": "Right: countries of the 411 ASes in the nucleus (k=[406]).} \\label{fig:kcore} \\end{figure*}"
+ },
+ "share-core1": {
+  "section": "Exploratory Analysis",
+  "text": "Core and periphery: [41%] of the ASes sit in the 1-shell and only 470 have coreness ≥100 (Fig. X)."
+ },
+ "n-core100": {
+  "section": "Exploratory Analysis",
+  "text": "Core and periphery: 41% of the ASes sit in the 1-shell and only [470] have coreness ≥100 (Fig. X)."
+ },
+ "nucleus-density": {
+  "section": "Exploratory Analysis",
+  "text": "The nucleus (k=406) has 411 ASes and density [0.9996], so it is almost a clique."
+ },
+ "nucleus-gb": {
+  "section": "Exploratory Analysis",
+  "text": "That looked suspicious, and indeed [269] of its members are British and 80% of its links are mlp."
+ },
+ "nucleus-mlp": {
+  "section": "Exploratory Analysis",
+  "text": "That looked suspicious, and indeed 269 of its members are British and [80%] of its links are mlp."
+ },
+ "bgp-k-max": {
+  "section": "Exploratory Analysis",
+  "text": "Without mlp links the top core drops to k=[86] with 144 ASes from many countries, and with transit links only it is k=6."
+ },
+ "bgp-nucleus-size": {
+  "section": "Exploratory Analysis",
+  "text": "Without mlp links the top core drops to k=86 with [144] ASes from many countries, and with transit links only it is k=6."
+ },
+ "p2c-k-max": {
+  "section": "Exploratory Analysis",
+  "text": "Without mlp links the top core drops to k=86 with 144 ASes from many countries, and with transit links only it is k=[6]."
+ },
+ "n-deg10": {
+  "section": "Analysis and Modelling",
+  "text": "We compute it over the [2,974] ASes with degree ≥10, because the many degree-1 ASes are tied on almost everything."
+ },
+ "vf-samples": {
+  "section": "Analysis and Modelling",
+  "text": "Under attack we use one fixed sample of [500] source ASes and estimate the share of AS pairs that can still route to each other, which we compare with the share of pairs that are merely connected."
+ },
+ "lp-largest": {
+  "section": "What Did Not Work",
+  "text": "It put [79%] of the ASes in one community (93% without mlp), because with hubs of thousands of neighbours one label floods the graph."
+ },
+ "lp-largest-bgp": {
+  "section": "What Did Not Work",
+  "text": "It put 79% of the ASes in one community ([93%] without mlp), because with hubs of thousands of neighbours one label floods the graph."
+ },
+ "first-alpha": {
+  "section": "What Did Not Work",
+  "text": "The first power-law fit: It chose k_{\\min}=1 and \\alpha=[1.64], trying to explain the whole distribution, stubs included."
+ },
+ "top50-mlp": {
+  "section": "What Did Not Work",
+  "text": "Our explanation for the high-degree ASes: We assumed their degree was inflated by mlp links, but only [2.4%] of the links of the 50 highest-degree ASes are mlp."
+ },
+ "rho-peer-low": {
+  "section": "Critical ASes: the Measures Do Not Agree (RQ2)",
+  "text": "Degree, coreness, eigenvector and closeness are strongly correlated (\\rho from [0.88] to 0.97) and measure how much peering an AS has."
+ },
+ "rho-peer-high": {
+  "section": "Critical ASes: the Measures Do Not Agree (RQ2)",
+  "text": "Degree, coreness, eigenvector and closeness are strongly correlated (\\rho from 0.88 to [0.97]) and measure how much peering an AS has."
+ },
+ "rho-betw-cone": {
+  "section": "Critical ASes: the Measures Do Not Agree (RQ2)",
+  "text": "Betweenness and customer cone (\\rho=[0.84]) measure how much transit depends on it."
+ },
+ "rho-cone-eig": {
+  "section": "Critical ASes: the Measures Do Not Agree (RQ2)",
+  "text": "Cone against eigenvector gives \\rho=[0.05], and the top-100 lists by degree and by cone have a Jaccard index of only 0.20, so about two thirds of the names differ."
+ },
+ "jac-deg-cone": {
+  "section": "Critical ASes: the Measures Do Not Agree (RQ2)",
+  "text": "Cone against eigenvector gives \\rho=0.05, and the top-100 lists by degree and by cone have a Jaccard index of only [0.20], so about two thirds of the names differ."
+ },
+ "arelion-cone": {
+  "section": "Critical ASes: the Measures Do Not Agree (RQ2)",
+  "text": "The largest cones belong to classic transit carriers. Arelion (AS1299) has [15,822] ASes in its cone (90% of the graph), followed by GlobalConnect, Orange, Deutsche Telekom and Telecom Italia Sparkle."
+ },
+ "arelion-cone-share": {
+  "section": "Critical ASes: the Measures Do Not Agree (RQ2)",
+  "text": "The largest cones belong to classic transit carriers. Arelion (AS1299) has 15,822 ASes in its cone ([90%] of the graph), followed by GlobalConnect, Orange, Deutsche Telekom and Telecom Italia Sparkle."
+ },
+ "betw-gini": {
+  "section": "Critical ASes: the Measures Do Not Agree (RQ2)",
+  "text": "Betweenness mixes both worlds and is very concentrated (Gini [0.97], with 20% held by the top 10 ASes)."
+ },
+ "betw-top10": {
+  "section": "Critical ASes: the Measures Do Not Agree (RQ2)",
+  "text": "Betweenness mixes both worlds and is very concentrated (Gini 0.97, with [20%] held by the top 10 ASes)."
+ },
+ "meo-cone-rank": {
+  "section": "Critical ASes: the Measures Do Not Agree (RQ2)",
+  "text": "MEO (AS8657) ranks [15th] by cone only because CAIDA lists it as a provider of DIGI Border (AS6910), which opens up DIGI's Romanian customer base."
+ },
+ "mod-full": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "On the full graph modularity is [0.44], four times the null model (0.11), so the communities are real."
+ },
+ "mod-null": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "On the full graph modularity is 0.44, four times the null model ([0.11]), so the communities are real."
+ },
+ "nmi-full": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "On the full graph modularity is 0.44, four times the null model (0.11), so the communities are real. They only partly follow countries, though (NMI [0.43], Table X)."
+ },
+ "big-comm-size": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "The largest has [4,230] ASes from 33 countries, and its most common country (DE) makes up only 23% of it (Fig. X)."
+ },
+ "big-comm-countries": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "The largest has 4,230 ASes from [33] countries, and its most common country (DE) makes up only 23% of it (Fig. X)."
+ },
+ "big-comm-dom": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "The largest has 4,230 ASes from 33 countries, and its most common country ([DE]) makes up only 23% of it (Fig. X)."
+ },
+ "big-comm-dom-share": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "The largest has 4,230 ASes from 33 countries, and its most common country (DE) makes up only [23%] of it (Fig. X)."
+ },
+ "mod-transit": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "With transit links only, modularity rises to [0.80], NMI to 0.71, and 78% of ASes sit in a community dominated by their own country (43% on the full graph)."
+ },
+ "nmi-transit": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "With transit links only, modularity rises to 0.80, NMI to [0.71], and 78% of ASes sit in a community dominated by their own country (43% on the full graph)."
+ },
+ "purity-transit": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "With transit links only, modularity rises to 0.80, NMI to 0.71, and [78%] of ASes sit in a community dominated by their own country (43% on the full graph)."
+ },
+ "purity-full": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "With transit links only, modularity rises to 0.80, NMI to 0.71, and 78% of ASes sit in a community dominated by their own country ([43%] on the full graph)."
+ },
+ "cross-transit": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "Only [24%] of transit links cross a border, against 68% of peering links."
+ },
+ "cross-peer": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "Only 24% of transit links cross a border, against [68%] of peering links."
+ },
+ "dom-pl": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "Most countries buy over 70% of their transit at home, for example Poland ([95%]), Slovenia (90%) and Romania (89%)."
+ },
+ "dom-si": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "Most countries buy over 70% of their transit at home, for example Poland (95%), Slovenia ([90%]) and Romania (89%)."
+ },
+ "dom-ro": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "Most countries buy over 70% of their transit at home, for example Poland (95%), Slovenia (90%) and Romania ([89%])."
+ },
+ "dom-ee": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "The exceptions are small or very open markets such as Estonia ([32%]), Cyprus (33%) and Ireland (45%), which lean on the UK and the Netherlands."
+ },
+ "dom-cy": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "The exceptions are small or very open markets such as Estonia (32%), Cyprus ([33%]) and Ireland (45%), which lean on the UK and the Netherlands."
+ },
+ "dom-ie": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "The exceptions are small or very open markets such as Estonia (32%), Cyprus (33%) and Ireland ([45%]), which lean on the UK and the Netherlands."
+ },
+ "sold-se": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "Swedish ASes are the provider in [1,654] foreign transit links, more than the UK (1,547) and far more than Germany (640)."
+ },
+ "sold-gb": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "Swedish ASes are the provider in 1,654 foreign transit links, more than the UK ([1,547]) and far more than Germany (640)."
+ },
+ "sold-de": {
+  "section": "Communities Follow Countries Only in Transit (RQ3)",
+  "text": "Swedish ASes are the provider in 1,654 foreign transit links, more than the UK (1,547) and far more than Germany ([640])."
+ },
+ "rand-S1": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "Removing 1% of the ASes leaves [98.6%] connected, and it takes 38% to halve the giant component."
+ },
+ "rand-f50": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "Removing 1% of the ASes leaves 98.6% connected, and it takes [38%] to halve the giant component."
+ },
+ "betw-S1": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "Removing 1% of the ASes by betweenness leaves [64%] connected, and 1.8% is enough to halve the network."
+ },
+ "abetw-S5": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "With adaptive betweenness, removing 5% of the ASes leaves only [1.8%] of the network connected."
+ },
+ "top10-betw": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "In absolute terms, the top 10 ASes by betweenness take [674] other ASes down with them, and the top 100 take 4,367, a quarter of the region."
+ },
+ "top100-betw": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "In absolute terms, the top 10 ASes by betweenness take 674 other ASes down with them, and the top 100 take [4,367], a quarter of the region."
+ },
+ "deg-f50": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "Degree needs more removals ([3.5%]) because its first targets are big peering hubs, which turn out not to matter much."
+ },
+ "core-f50": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "Coreness is the weakest attack (f_{50}=[6.3%])."
+ },
+ "kappa-full": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "The heavy tail gives \\kappa=[526], and Molloy--Reed predicts that a giant component survives until 99.8% of the ASes are gone."
+ },
+ "fc-theory-full": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "The heavy tail gives \\kappa=526, and Molloy--Reed predicts that a giant component survives until [99.8%] of the ASes are gone."
+ },
+ "tenth-full": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "The simulation comes close, as the giant component still holds a tenth of the surviving ASes after [97.6%] are removed."
+ },
+ "fc-theory-er": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "In the Erdős--Rényi graph it collapses abruptly near the predicted [96%], going from half to a tenth of the survivors between 94% and 96%."
+ },
+ "half-er": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "In the Erdős--Rényi graph it collapses abruptly near the predicted 96%, going from half to a tenth of the survivors between [94%] and 96%."
+ },
+ "tenth-er": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "In the Erdős--Rényi graph it collapses abruptly near the predicted 96%, going from half to a tenth of the survivors between 94% and [96%]."
+ },
+ "half-full": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "In the real graph it erodes gradually and holds less than half of the survivors once [73%] of the ASes are gone, because 40% of them hang from a single neighbour and fall off with it."
+ },
+ "half-rw": {
+  "section": "Node Failures and Attacks (RQ4)",
+  "text": "The degree-preserving null model behaves the same way ([75%]), so this gradual erosion comes from the degree distribution rather than from how the ASes are wired."
+ },
+ "er-f50": {
+  "section": "Where the Robustness Comes From",
+  "text": "The Erdős--Rényi graph hardly tells attacks from failures (f_{50}≈[50%] either way), so the fragility comes from heterogeneous degrees, as Albert et al.\\ found ."
+ },
+ "rw-f50": {
+  "section": "Where the Robustness Comes From",
+  "text": "But the degree-preserving null model is more fragile than the real network (f_{50}=[1.5%] against 3.0%)."
+ },
+ "full-f50": {
+  "section": "Where the Robustness Comes From",
+  "text": "But the degree-preserving null model is more fragile than the real network (f_{50}=1.5% against [3.0%])."
+ },
+ "bgp-f50": {
+  "section": "Where the Robustness Comes From",
+  "text": "Without mlp links f_{50} drops to [1.5%], and with transit links only to 0.9%, where removing 1% already leaves just 47%."
+ },
+ "p2c-f50": {
+  "section": "Where the Robustness Comes From",
+  "text": "Without mlp links f_{50} drops to 1.5%, and with transit links only to [0.9%], where removing 1% already leaves just 47%."
+ },
+ "p2c-S1": {
+  "section": "Where the Robustness Comes From",
+  "text": "Without mlp links f_{50} drops to 1.5%, and with transit links only to 0.9%, where removing 1% already leaves just [47%]."
+ },
+ "lf-rand-f50": {
+  "section": "Link Failures and Outages",
+  "text": "Random link failures are harmless for a long time, and [73%] of all links must go before the giant component halves."
+ },
+ "lf-eb-f50": {
+  "section": "Link Failures and Outages",
+  "text": "Removing links by edge betweenness halves it after only [11%]."
+ },
+ "share-peering": {
+  "section": "Link Failures and Outages",
+  "text": "Peering is [85%] of all links, yet removing every peering link still leaves 98.6% of the ASes connected."
+ },
+ "lf-tf-f50": {
+  "section": "Link Failures and Outages",
+  "text": "The giant component halves after [11%] of all links, and once all transit is gone only 26% of the ASes remain in it."
+ },
+ "lf-no-transit": {
+  "section": "Link Failures and Outages",
+  "text": "The giant component halves after 11% of all links, and once all transit is gone only [26%] of the ASes remain in it."
+ },
+ "lf-no-mlp": {
+  "section": "Link Failures and Outages",
+  "text": "A failure of every route server, modelled by removing all mlp links, leaves [99.99%] connected."
+ },
+ "vf-intact": {
+  "section": "Connectivity Is Not Reachability",
+  "text": "With nothing removed, [96%] of AS pairs can route to each other through valley-free paths without leaving the region."
+ },
+ "vf-below90": {
+  "section": "Connectivity Is Not Reachability",
+  "text": "Only [4%] of them reach less than 90% of the region, and 52% of those have no transit provider inside it, against 2% of all ASes."
+ },
+ "vf-below90-noprov": {
+  "section": "Connectivity Is Not Reachability",
+  "text": "Only 4% of them reach less than 90% of the region, and [52%] of those have no transit provider inside it, against 2% of all ASes."
+ },
+ "share-noprov": {
+  "section": "Connectivity Is Not Reachability",
+  "text": "Only 4% of them reach less than 90% of the region, and 52% of those have no transit provider inside it, against [2%] of all ASes."
+ },
+ "conn-cone-1": {
+  "section": "Connectivity Is Not Reachability",
+  "text": "The same 1% chosen by customer cone leaves [52%] connected and 5% routable."
+ },
+ "vf-cone-1": {
+  "section": "Connectivity Is Not Reachability",
+  "text": "The same 1% chosen by customer cone leaves 52% connected and [5%] routable."
+ },
+ "n-art": {
+  "section": "Single Points of Failure",
+  "text": "Of all the ASes, [1,763] (10%) are articulation points."
+ },
+ "art-share": {
+  "section": "Single Points of Failure",
+  "text": "Of all the ASes, 1,763 ([10%]) are articulation points."
+ },
+ "art-median": {
+  "section": "Single Points of Failure",
+  "text": "The median one cuts off [2] ASes and only 173 cut off ten or more."
+ },
+ "art-ten": {
+  "section": "Single Points of Failure",
+  "text": "The median one cuts off 2 ASes and only [173] cut off ten or more."
+ },
+ "art-worst": {
+  "section": "Single Points of Failure",
+  "text": "The worst is [AS8220 (Colt)], whose loss would separate 222 ASes from the rest of the region, although 114 of these have links outside it that would probably save them."
+ },
+ "art-worst-cut": {
+  "section": "Single Points of Failure",
+  "text": "The worst is AS8220 (Colt), whose loss would separate [222] ASes from the rest of the region, although 114 of these have links outside it that would probably save them."
+ },
+ "art-worst-saved": {
+  "section": "Single Points of Failure",
+  "text": "The worst is AS8220 (Colt), whose loss would separate 222 ASes from the rest of the region, although [114] of these have links outside it that would probably save them."
+ },
+ "ctry-edges": {
+  "section": "Single Points of Failure",
+  "text": "The country graph is almost complete ([462] of 561 possible pairs, Fig. X), and its strongest pairs (DE-GB, GB-NL, GB-IT) all involve the UK, which has the highest betweenness in it."
+ },
+ "pair-1": {
+  "section": "Single Points of Failure",
+  "text": "The country graph is almost complete (462 of 561 possible pairs, Fig. X), and its strongest pairs ([DE-GB], GB-NL, GB-IT) all involve the UK, which has the highest betweenness in it."
+ },
+ "pair-2": {
+  "section": "Single Points of Failure",
+  "text": "The country graph is almost complete (462 of 561 possible pairs, Fig. X), and its strongest pairs (DE-GB, [GB-NL], GB-IT) all involve the UK, which has the highest betweenness in it."
+ },
+ "pair-3": {
+  "section": "Single Points of Failure",
+  "text": "The country graph is almost complete (462 of 561 possible pairs, Fig. X), and its strongest pairs (DE-GB, GB-NL, [GB-IT]) all involve the UK, which has the highest betweenness in it."
+ },
+ "gb-removal": {
+  "section": "Single Points of Failure",
+  "text": "Removing all British ASes, the worst case, disconnects [311] ASes elsewhere."
+ },
+ "eu-removal": {
+  "section": "Single Points of Failure",
+  "text": "The 52 \"EU\" ASes alone disconnect [93], which confirms that dropping them would have distorted the graph."
+ },
+ "n-cross": {
+  "section": "Transit From Outside the Region (RQ5)",
+  "text": "The ASes in our graph have [191,346] links to ASes outside the region, almost as many as the 203,806 inside it."
+ },
+ "n-internal": {
+  "section": "Transit From Outside the Region (RQ5)",
+  "text": "The ASes in our graph have 191,346 links to ASes outside the region, almost as many as the [203,806] inside it."
+ },
+ "ext-multi-share": {
+  "section": "Transit From Outside the Region (RQ5)",
+  "text": "Of these ASes, 22% have at least one provider outside the region, as do [35%] of the multi-homed ones, and 296 rely on outside providers only."
+ },
+ "n-ext-only": {
+  "section": "Transit From Outside the Region (RQ5)",
+  "text": "Of these ASes, 22% have at least one provider outside the region, as do 35% of the multi-homed ones, and [296] rely on outside providers only."
+ },
+ "ext-nonripe": {
+  "section": "Transit From Outside the Region (RQ5)",
+  "text": "[83%] of the outside transit links go to ASes not registered at RIPE and another 10% to RIPE ASes coded \"US\"."
+ },
+ "ext-us": {
+  "section": "Transit From Outside the Region (RQ5)",
+  "text": "83% of the outside transit links go to ASes not registered at RIPE and another [10%] to RIPE ASes coded \"US\"."
+ },
+ "cogent-n": {
+  "section": "Transit From Outside the Region (RQ5)",
+  "text": "The largest are American carriers, with Cogent leading with [1,691] European customers, followed by Lumen (881) and GTT (614), and only 6 of CAIDA's 18 Tier-1 ASes are in our graph."
+ },
+ "lumen-n": {
+  "section": "Transit From Outside the Region (RQ5)",
+  "text": "The largest are American carriers, with Cogent leading with 1,691 European customers, followed by Lumen ([881]) and GTT (614), and only 6 of CAIDA's 18 Tier-1 ASes are in our graph."
+ },
+ "gtt-n": {
+  "section": "Transit From Outside the Region (RQ5)",
+  "text": "The largest are American carriers, with Cogent leading with 1,691 European customers, followed by Lumen (881) and GTT ([614]), and only 6 of CAIDA's 18 Tier-1 ASes are in our graph."
+ },
+ "n-clique-in": {
+  "section": "Transit From Outside the Region (RQ5)",
+  "text": "The largest are American carriers, with Cogent leading with 1,691 European customers, followed by Lumen (881) and GTT (614), and only [6] of CAIDA's 18 Tier-1 ASes are in our graph."
+ },
+ "ext-gb": {
+  "section": "Transit From Outside the Region (RQ5)",
+  "text": "Dependence varies a lot between countries (Fig. X), from [45%] of British ASes with an outside provider to only 8% of Romanian ones."
+ },
+ "ext-ro": {
+  "section": "Transit From Outside the Region (RQ5)",
+  "text": "Dependence varies a lot between countries (Fig. X), from 45% of British ASes with an outside provider to only [8%] of Romanian ones."
+ },
+ "pt-n": {
+  "section": "Case Study: Portugal",
+  "text": "Portugal has [124] ASes (0.7% of the graph), with more single-link ASes than average (48% against 40%)."
+ },
+ "pt-share": {
+  "section": "Case Study: Portugal",
+  "text": "Portugal has 124 ASes ([0.7%] of the graph), with more single-link ASes than average (48% against 40%)."
+ },
+ "pt-deg1": {
+  "section": "Case Study: Portugal",
+  "text": "Portugal has 124 ASes (0.7% of the graph), with more single-link ASes than average ([48%] against 40%)."
+ },
+ "pt-prov-tot": {
+  "section": "Case Study: Portugal",
+  "text": "Of [209] provider links of Portuguese ASes, 127 (61%) are with Portuguese providers, 35 with providers outside the region, half of them Cogent, and only 47 with other European countries."
+ },
+ "pt-prov-pt": {
+  "section": "Case Study: Portugal",
+  "text": "Of 209 provider links of Portuguese ASes, [127] (61%) are with Portuguese providers, 35 with providers outside the region, half of them Cogent, and only 47 with other European countries."
+ },
+ "pt-prov-pt-share": {
+  "section": "Case Study: Portugal",
+  "text": "Of 209 provider links of Portuguese ASes, 127 ([61%]) are with Portuguese providers, 35 with providers outside the region, half of them Cogent, and only 47 with other European countries."
+ },
+ "pt-prov-out": {
+  "section": "Case Study: Portugal",
+  "text": "Of 209 provider links of Portuguese ASes, 127 (61%) are with Portuguese providers, [35] with providers outside the region, half of them Cogent, and only 47 with other European countries."
+ },
+ "pt-prov-eu": {
+  "section": "Case Study: Portugal",
+  "text": "Of 209 provider links of Portuguese ASes, 127 (61%) are with Portuguese providers, 35 with providers outside the region, half of them Cogent, and only [47] with other European countries."
+ },
+ "pt-dom-links": {
+  "section": "Case Study: Portugal",
+  "text": "Only [7%] of Portuguese ASes' links are with other Portuguese ASes, and the main partner is the UK."
+ },
+ "pt-components": {
+  "section": "Case Study: Portugal",
+  "text": "On their own, Portuguese ASes do not form one network ([17] components and 14 isolated ASes)."
+ },
+ "pt-isolated": {
+  "section": "Case Study: Portugal",
+  "text": "On their own, Portuguese ASes do not form one network (17 components and [14] isolated ASes)."
+ },
+ "pt-pieces": {
+  "section": "Case Study: Portugal",
+  "text": "[11] small pieces are left out, made of Portuguese ASes whose only visible transit link goes to a single foreign provider.} \\label{fig:portugal} \\end{figure}"
+ },
+ "spof-nos": {
+  "section": "Case Study: Portugal",
+  "text": "The transit side (Fig. X) is built around a few national hubs that are also single points of failure. NOS (AS2860) is the only regional provider of [21] Portuguese ASes, MEO (AS15525) of 9 and FCCN (AS1930, the academic network) of 4."
+ },
+ "spof-meo": {
+  "section": "Case Study: Portugal",
+  "text": "The transit side (Fig. X) is built around a few national hubs that are also single points of failure. NOS (AS2860) is the only regional provider of 21 Portuguese ASes, MEO (AS15525) of [9] and FCCN (AS1930, the academic network) of 4."
+ },
+ "spof-fccn": {
+  "section": "Case Study: Portugal",
+  "text": "The transit side (Fig. X) is built around a few national hubs that are also single points of failure. NOS (AS2860) is the only regional provider of 21 Portuguese ASes, MEO (AS15525) of 9 and FCCN (AS1930, the academic network) of [4]."
+ },
+ "spof-meo2": {
+  "section": "Case Study: Portugal",
+  "text": "MEO's second AS (AS3243) is the only one for [3] and Vodafone Portugal (AS12353) for 3."
+ },
+ "spof-vodafone": {
+  "section": "Case Study: Portugal",
+  "text": "MEO's second AS (AS3243) is the only one for 3 and Vodafone Portugal (AS12353) for [3]."
+ },
+ "pt-no-uk": {
+  "section": "Case Study: Portugal",
+  "text": "Losing whole countries matters less, and without the UK [96%] of Portuguese ASes stay connected."
+ }
+}

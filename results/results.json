@@ -2130,7 +2130,9 @@
   "intact_exact": 0.9579807898687485,
   "intact_share_ases_below_90pct": 0.03960452298426047,
   "intact_median": 0.9806227980452324,
-  "no_mlp_sampled": 0.949914876690533
+  "no_mlp_sampled": 0.949914876690533,
+  "share_no_regional_provider": 0.020910278993124608,
+  "below_90pct_share_no_regional_provider": 0.5150645624103299
  },
  "country": {
   "n_countries": 34,

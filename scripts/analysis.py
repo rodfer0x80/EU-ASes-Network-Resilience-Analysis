@@ -960,9 +960,17 @@ def policy_routing(g, orders, out, quick):
     nomlp = g.subgraph_edges(g.es.select(src_ne="mlp"), delete_vertices=False)
     Vb = valley_free_graph(nomlp, alive)
     reach_b = np.array([vf_reach(Vb, s, n) for s in sources]) / (n - 1)
+    # Who are the poorly reachable ASes? Compare with the share of ASes that have no provider inside the region.
+    no_prov = np.ones(n, bool)
+    for e in g.es.select(rel="p2c"):
+        no_prov[e["cust"]] = False
+    low = reach < 0.9
+    srcs = np.arange(n) if not quick else sources
     out["valley_free"] = {"steps": res, "samples": samples,
-                          "intact_exact": float(reach.mean()), "intact_share_ases_below_90pct": float((reach < 0.9).mean()),
-                          "intact_median": float(np.median(reach)), "no_mlp_sampled": float(reach_b.mean())}
+                          "intact_exact": float(reach.mean()), "intact_share_ases_below_90pct": float(low.mean()),
+                          "intact_median": float(np.median(reach)), "no_mlp_sampled": float(reach_b.mean()),
+                          "share_no_regional_provider": float(no_prov.mean()),
+                          "below_90pct_share_no_regional_provider": float(no_prov[srcs][low].mean()) if low.any() else 0.0}
 
     # Figure 10
     fig, ax = plt.subplots(figsize=(4.4, 3.3))

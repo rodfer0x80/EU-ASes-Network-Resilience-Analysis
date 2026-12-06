@@ -12,25 +12,42 @@ routing rules. A fifth question measures how much transit comes from outside the
 ## Quick start
 
 ```bash
-scripts/setup.sh         # once: creates .venv and installs requirements.txt
-scripts/all.sh           # raw data -> graph -> analysis -> report/report.pdf (~8 min)
+./scripts/all.sh         # raw data -> graph -> analysis -> report/report.pdf (~10 min)
 ```
+
+The first script you run creates a virtualenv in `./.venv` and installs `requirements.txt` into it (Python 3.10 or
+newer). It does this again on its own whenever `requirements.txt` changes, so there is nothing to activate. Building
+the PDF needs `pdflatex` with the IEEEtran class, which every full TeX Live install (and Overleaf) has.
 
 Or one step at a time:
 
 | Script | What it does | Time |
 |---|---|---|
-| `scripts/setup.sh` | Creates `.venv` and installs `requirements.txt` | once |
-| `scripts/build.sh` | `build_dataset.py` (raw files → `data/processed/`) then `check_dataset.py` | ~1 min |
-| `scripts/analyse.sh` | `analysis.py`: every number, table and figure (`--quick` for a test run) | ~7 min |
-| `scripts/make_report.sh` | `make_report.py` (template + `results.json` → `report/report.tex`), then compiles `report/report.pdf` with latexmk | ~10 s |
-| `scripts/all.sh` | The three above, in order | ~8 min |
-| `scripts/clean.sh` | Deletes generated results, figures and LaTeX build files, keeping `report/report.tex` (`--all` also deletes the processed graph) | – |
+| `./scripts/setup.sh` | Creates or updates `.venv` (optional, the other scripts call it when needed) | ~15 s |
+| `./scripts/build.sh` | `build_dataset.py` (raw files → `data/processed/`) then `check_dataset.py` | ~30 s |
+| `./scripts/analyse.sh` | `analysis.py`: every number, table and figure (`--quick` for a smoke test) | ~7–10 min |
+| `./scripts/make_report.sh` | `make_report.py` (refreshes the tables in `report/report.tex`, checks every number in the text), then `pdflatex` twice | ~10 s |
+| `./scripts/check.sh` | Double-checks without changing anything: independent re-count of the dataset, and every number in the report against `results.json` | ~20 s |
+| `./scripts/all.sh` | build, analyse, make_report, in that order | ~10 min |
+| `./scripts/clean.sh` | Deletes results, figures, the PDF and LaTeX build files, keeping `report.tex` (`--all` also deletes the processed graph and `.venv`) | – |
 
-The shell scripts run from any directory and use `.venv` if it exists, otherwise `python3`.
-Building the PDF needs a LaTeX install with `latexmk` (TeX Live is fine).
+The scripts work from any directory. Seeds are fixed, so running the analysis again gives exactly the same
+`results/results.json`.
 
-Seeds are fixed, so running the analysis again gives exactly the same `results/results.json`.
+## How to double-check the results
+
+1. `./scripts/check.sh` with the files as delivered. It should end with *all 157 numbers quoted in the text match
+   results.json*.
+2. Re-run everything from the raw data: `./scripts/clean.sh && ./scripts/all.sh`. The build prints the graph size
+   (17,599 nodes and 203,806 edges in the largest component) and `check_dataset.py` recounts it independently. The
+   analysis prints its main results step by step as it goes.
+3. `make_report.sh` (called by `all.sh`) then compares the fresh `results.json` with the text. If anything changed it
+   prints the key, the new value and the sentence it belongs to. The full list, with the value and the sentence of every
+   number, is in `results/report_numbers.md`, which is the easiest way to check the report line by line.
+4. To check a number by hand, find its key in `results/report_numbers.md`, look up how it is computed in the `V`
+   dictionary of `scripts/make_report.py`, and follow it to the entry of `results/results.json` and the function of
+   `scripts/analysis.py` that writes it (the table below says which function does what). The CSV files in `results/`
+   hold the tables behind the report.
 
 ## Folder layout
 
@@ -40,11 +57,11 @@ data/external/   as_names.csv: names of the ASes quoted in the report (looked up
 data/processed/  the graph (nodes.csv, edges.csv, graph.graphml, build_stats.json)
                  + node metrics for Gephi (nodes_metrics.csv, graph_metrics.gexf.gz)
 scripts/         Python: build_dataset.py, check_dataset.py, analysis.py, make_report.py
-                 report_template.tex: the report's prose, with placeholders for the numbers
-                 shell helpers: setup.sh, build.sh, analyse.sh, make_report.sh, all.sh, clean.sh
-results/         results.json (every number in the report) + CSV tables
+                 report_numbers_index.json: which sentence of the report each number belongs to
+                 shell helpers: setup.sh, build.sh, analyse.sh, make_report.sh, check.sh, all.sh, clean.sh
+results/         results.json (every number in the report), report_numbers.md, CSV tables
 figures/         fig01..fig13, numbered as in the report
-report/          report.tex (single self-contained file), IEEEtran.cls, report.pdf
+report/          report.tex (the report, a single file you edit directly) and report.pdf
 ```
 
 ## The code
@@ -81,14 +98,14 @@ One function per step, run in this order by `main()`. Every result goes into one
 
 | Step | Function | What it does | Report |
 |---|---|---|---|
-| 1 | `load` | Builds an igraph graph with `rel`, `src` and the provider/customer of each p2c link | 1.2 |
-| 2 | `exploratory` | Degrees, power-law fits (`powerlaw`), distances, clustering, assortativity, k-cores (with and without `mlp`), degree-preserving null model (5 rewired graphs) | 2.2, Fig. 1–2, Table 1 |
+| 1 | `load` | Builds an igraph graph with `rel`, `src` and the provider/customer of each p2c link | I-B |
+| 2 | `exploratory` | Degrees, power-law fits (`powerlaw`), distances, clustering, assortativity, k-cores (with and without `mlp`), degree-preserving null model (5 rewired graphs) | II-C, Fig. 1–2, Table I |
 | 3 | `centralities` | Degree, exact betweenness, closeness, PageRank, eigenvector, coreness, customer cone; Spearman and top-100 Jaccard between them | III-A, Fig. 3–4, Table II |
 | 4 | `communities` | Louvain (10 seeds), Leiden and label propagation on the full, no-`mlp` and transit-only graphs; NMI/ARI against countries | III-B, Fig. 5, Table III |
 | 5 | `outside_region` | Re-reads the raw CAIDA file to count each AS's providers, peers and customers outside the region | III-H, Fig. 12 |
 | 6 | `robustness` | Node removal: random failures and 7 attack strategies, top-k damage, percolation theory (Molloy–Reed) against simulation, the same attack on 4 comparison graphs, articulation points | III-C/D/G, Fig. 7–8, Tables IV–V |
 | 6b | `link_failures` | Link removal: random, by edge betweenness, peering first, transit first; route-server and peering outage scenarios | III-E, Fig. 9 |
-| 6c | `policy_routing` | Share of AS pairs that can still route to each other along valley-free paths, under the same attacks | III-F, Fig. 10 |
+| 6c | `policy_routing` | Share of AS pairs that can still route to each other along valley-free paths, under the same attacks, and how many of the poorly reachable ASes have no provider in the region | III-F, Fig. 10 |
 | 7 | `country_graph` | Aggregates ASes by country (weighted graph, transit matrix) and removes one country at a time | III-B/G, Fig. 6, 11 |
 | 8 | `portugal` | Case study of the 124 Portuguese ASes | III-I, Fig. 13 |
 | – | `export` | `nodes_metrics.csv` and `graph_metrics.gexf.gz` with every metric, for Gephi | – |
@@ -131,20 +148,27 @@ A few implementation notes:
 
 ### `make_report.py` and the LaTeX report
 
-`report/report.tex` is the whole report in one file: text, numbers, tables and references. It only needs
-`IEEEtran.cls` (included, and built into Overleaf) and the PNGs in `figures/` (loaded from `../figures/`). It compiles
-with plain `pdflatex` run twice, no BibTeX needed.
+`report/report.tex` is the report, in one file, and you edit its text directly (in any editor or on Overleaf). It
+needs only the IEEEtran class, which comes with TeX Live and Overleaf, and the PNGs in `figures/` (loaded from
+`../figures/`, or from `figures/` next to the file if you upload both to Overleaf). Compile it with plain `pdflatex`
+run twice. There is no BibTeX, as the references are written in the file.
 
-It is generated, so that no number is ever copied by hand. The prose lives in `scripts/report_template.tex`, where
-numbers are written as `\R{key}` and table rows as `\tablebody{name}`. `make_report.py` reads `results/results.json`,
-formats every value (thousands separators, percentages, minus signs), substitutes them and writes `report/report.tex`.
-If the template uses a key that `make_report.py` does not define, the script stops and names it.
+`make_report.py` keeps the file in step with the results without ever touching the text:
 
-- To change the text, edit `scripts/report_template.tex` and run `scripts/make_report.sh`.
-- To quote a new number, add a key to the `V` dictionary in `make_report.py` and write `\R{your-key}` in the template.
-- After re-running the analysis, `scripts/make_report.sh` updates every number in the report.
-- If you edit `report/report.tex` directly (for example on Overleaf), remember that `make_report.sh` overwrites it.
-  Copy the changes back into the template first.
+- **Tables.** The rows of each table sit between `% BEGIN rows: <name>` and `% END rows: <name>` markers. The script
+  recomputes them from `results/results.json` and replaces only what is between the markers, so leave those lines in
+  place and edit the caption or header freely.
+- **Numbers in the text.** These are plain text now. The script knows the current value of each one (the `V`
+  dictionary) and which sentence it belongs to (`scripts/report_numbers_index.json`). It writes them all to
+  `results/report_numbers.md` and warns about any value that no longer appears in `report.tex`, for example after
+  re-running the analysis with different settings. If you reword a sentence and drop a number on purpose, delete its
+  key from `report_numbers_index.json`. To track a new number, add it to `V` and to the index.
+- `python scripts/make_report.py --check` only checks and changes nothing (`scripts/check.sh` runs it).
+
+Floats are placed next to the text that cites them (`[!htb]` for column-wide ones). A full-width figure or table can
+only go at the top of a later page, so those are defined a little before the text that cites them, and LaTeX keeps
+all figures in numbering order. If you move text around and a figure drifts to the last page, move its
+`\begin{figure*}` block a paragraph or two earlier.
 
 ### Gephi
 

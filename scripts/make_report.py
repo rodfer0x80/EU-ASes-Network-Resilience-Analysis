@@ -1,24 +1,33 @@
 #!/usr/bin/env python3
 """
-Writes report/report.tex, the report as a single self-contained LaTeX file, from
-the template scripts/report_template.tex and the numbers in results/results.json.
+Keeps report/report.tex in step with results/results.json.
 
-In the template, \\R{key} stands for a number (keys are defined in V below) and
-\\tablebody{name} for the rows of a table. Both are replaced by their values here,
-so the prose never holds a hand-copied number and report.tex needs no other
-input than the figures.
+report/report.tex is written and edited by hand. This script never touches the
+text. It only does three things:
+
+1. Replaces the rows of each table between its "% BEGIN rows: <name>" and
+   "% END rows: <name>" markers with rows computed from results.json.
+2. Writes results/report_numbers.md, a list of every number quoted in the text,
+   its current value in results.json, and the sentence it appears in.
+3. Checks that each of those numbers still appears in report.tex with that value,
+   and lists the ones that do not, so a re-run of the analysis can never leave a
+   stale number in the text unnoticed.
+
+The numbers are defined in V below (key -> formatted value). Which sentence each
+key belongs to is recorded in scripts/report_numbers_index.json. If you reword a
+sentence and drop a number on purpose, remove its key from that file.
 
 Usage (from the project folder; scripts/make_report.sh also compiles the PDF):
-    python3 scripts/make_report.py
-
-A key used in the template but missing from V stops the script with an error.
+    python3 scripts/make_report.py           # refresh tables, write numbers list, check
+    python3 scripts/make_report.py --check   # only check, change nothing
 """
 import json, os, re
 import pandas as pd
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir))
-TEMPLATE = os.path.join(ROOT, "scripts", "report_template.tex")
-OUT = os.path.join(ROOT, "report", "report.tex")
+REPORT = os.path.join(ROOT, "report", "report.tex")
+INDEX = os.path.join(ROOT, "scripts", "report_numbers_index.json")
+NUMBERS_MD = os.path.join(ROOT, "results", "report_numbers.md")
 R = json.load(open(os.path.join(ROOT, "results", "results.json"), encoding="utf-8"))
 BS = json.load(open(os.path.join(ROOT, "data", "processed", "build_stats.json"), encoding="utf-8"))
 NAMES = dict(pd.read_csv(os.path.join(ROOT, "data", "external", "as_names.csv")).values.tolist())
@@ -188,6 +197,8 @@ V.update({
     "lf-no-mlp": pc(LF["S_without_mlp"], 2),
     # valley-free reachability
     "vf-samples": fi(VF["samples"]), "vf-intact": pc(VF["intact_exact"]), "vf-below90": pc(VF["intact_share_ases_below_90pct"]),
+    "vf-below90-noprov": pc(VF["below_90pct_share_no_regional_provider"]), "share-noprov": pc(VF["share_no_regional_provider"]),
+    "lf-tf-f50": pc(LF["curves"]["transit_first"]["f_50"]),
     "conn-betw-1": pc(vf_at("betweenness", 0.01)["connected_pairs"]),
     "vf-betw-1": pc(vf_at("betweenness", 0.01)["valley_free_pairs"]),
     "conn-cone-1": pc(vf_at("customer_cone", 0.01)["connected_pairs"]),
@@ -252,26 +263,92 @@ def table_percolation():
                      f"{pc(VA[k]['f_giant_half'], 1)} \\\\" for k, l in lab)
 
 
+# ------------------------------------------------------------------ report.tex
+ROWS = re.compile(r"(^% BEGIN rows: (\w+)[^\n]*\n)(.*?)(^% END rows: \2\b[^\n]*$)", re.S | re.M)
+
+
+def all_tables():
+    return {"tab_global": table_global(), "tab_central": table_central(), "tab_communities": table_communities(),
+            "tab_robustness": table_robustness(), "tab_percolation": table_percolation()}
+
+
+def refresh_tables(text, tables):
+    """Replace the rows between each pair of markers. Returns the new text and the tables not found."""
+    seen = set()
+
+    def sub(m):
+        name = m.group(2)
+        if name not in tables:
+            raise SystemExit(f"report.tex has rows for an unknown table '{name}'")
+        seen.add(name)
+        rows = "\n".join("    " + r for r in tables[name].split("\n"))   # indented like the table around them
+        return m.group(1) + rows + "\n" + m.group(4)
+    return ROWS.sub(sub, text), sorted(set(tables) - seen)
+
+
+def plain(v):
+    """A TeX-formatted number as it reads in the PDF."""
+    return v.replace("\\ensuremath{-}", "-").replace("\\%", "%").replace("\\,", ",")
+
+
+def check_numbers(text):
+    """Compare every number of the index with the text (table rows excluded). Returns (rows, mismatches)."""
+    index = json.load(open(INDEX, encoding="utf-8"))
+    prose = ROWS.sub(lambda m: m.group(1) + m.group(4), text)
+    rows, bad = [], []
+    for key, where in index.items():
+        if key not in V:
+            bad.append((key, "(no longer defined in make_report.py)", where))
+            continue
+        ok = V[key] in prose
+        rows.append((key, V[key], ok, where))
+        if not ok:
+            bad.append((key, V[key], where))
+    return rows, bad
+
+
+def write_numbers_md(rows):
+    out = ["# Numbers quoted in report/report.tex", "",
+           "Generated by scripts/make_report.py from results/results.json. "
+           "\"In text\" says whether the value was found in report.tex. "
+           "The sentence is the one the number was written in, with the number in [brackets].", "",
+           "| key | value | in text | section | sentence |", "|---|---|---|---|---|"]
+    for key, v, ok, w in rows:
+        sentence = w["text"].replace("|", "\\|")
+        out.append(f"| `{key}` | {plain(v)} | {'yes' if ok else '**NO**'} | {w['section']} | {sentence} |")
+    with open(NUMBERS_MD, "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+
+
 def main():
-    tables = {"tab_global": table_global(), "tab_central": table_central(), "tab_communities": table_communities(),
-              "tab_robustness": table_robustness(), "tab_percolation": table_percolation()}
-    tex = open(TEMPLATE, encoding="utf-8").read()
-    # drop the template-only header and macro definitions
-    tex = tex[tex.index("\\documentclass"):]
-    tex = re.sub(r"% <template-macros>.*?% </template-macros>\n", "", tex, flags=re.S)
-    header = ("% Advanced Network Analytics, final project 2026/27 (ISCTE).\n"
-              "% Generated by scripts/make_report.py from scripts/report_template.tex and\n"
-              "% results/results.json. Self-contained: needs only IEEEtran.cls and the figures\n"
-              "% in ../figures/. Compile with pdflatex (twice, for the references).\n")
-    missing = sorted(set(re.findall(r"\\R\{([^}]+)\}", tex)) - set(V))
-    if missing:
-        raise SystemExit(f"keys used in the template but not defined in make_report.py: {missing}")
-    tex = re.sub(r"\\R\{([^}]+)\}", lambda mt: V[mt.group(1)], tex)
-    tex = re.sub(r"\\tablebody\{([^}]+)\}", lambda mt: tables[mt.group(1)], tex)
-    with open(OUT, "w", encoding="utf-8") as f:
-        f.write(header + tex)
-    print(f"wrote report/report.tex ({len(V)} numbers, {len(tables)} tables)")
+    import sys
+    check_only = "--check" in sys.argv[1:]
+    text = open(REPORT, encoding="utf-8").read()
+    if not check_only:
+        new, missing = refresh_tables(text, all_tables())
+        for name in missing:
+            print(f"warning: no '% BEGIN rows: {name}' / '% END rows: {name}' markers in report.tex, table not updated")
+        if new != text:
+            with open(REPORT, "w", encoding="utf-8") as f:
+                f.write(new)
+            print("report.tex: table rows updated from results.json")
+        else:
+            print("report.tex: table rows already up to date")
+        text = new
+    rows, bad = check_numbers(text)
+    if not check_only:
+        write_numbers_md(rows)
+        print(f"wrote {os.path.relpath(NUMBERS_MD, ROOT)} ({len(rows)} numbers)")
+    if not bad:
+        print(f"all {len(rows)} numbers quoted in the text match results.json")
+        return 0
+    print(f"\n{len(bad)} number(s) in the text do not match results.json. Expected value, then the sentence:")
+    for key, v, w in bad:
+        print(f"  [{key}] {plain(v)}  ({w['section']})\n      {w['text']}")
+    print("Fix the text, or, if you removed that number on purpose, delete its key from "
+          "scripts/report_numbers_index.json.")
+    return 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
