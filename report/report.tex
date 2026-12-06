@@ -32,7 +32,7 @@
 
 \begin{abstract}
 The Internet in Europe is run by thousands of independent networks, the Autonomous Systems (ASes), held together by
-business agreements. We build the AS-level graph of the EU, the EEA, the UK and Switzerland from the October 2026 CAIDA
+business and goverment agreements. We build the AS-level graph of the EU, the EEA, the UK and Switzerland from the October 2026 CAIDA
 relationship data (17,599 ASes and 203,806 links) and ask how it is organised and how well it survives failures
 and attacks. The graph is heavy-tailed and disassortative, and its dense core turns out to be largely an artefact of how
 peering is inferred at exchange points. Centralities split into a peering family and a transit family that barely
@@ -52,10 +52,10 @@ Internet topology, autonomous systems, network resilience, percolation, BGP, com
 % =============================================================================
 \section{Introduction}
 The Internet is a network of independent networks, the Autonomous Systems (ASes). They connect through two kinds of
-business agreement. In \textbf{transit} a customer pays a provider to reach the rest of the Internet. In
-\textbf{peering} two networks exchange their own customers' traffic, usually for free and often at an Internet exchange
+business agreement. In transit a customer pays a provider to reach the rest of the Internet. In
+peering two networks exchange their own customers' traffic, usually for free and often at an Internet exchange
 point (IXP). Looking at the Internet at this level tells us which networks the others depend on and how much damage the
-loss of a few of them would do. For a region that runs most of its economy over the Internet, that is a practical
+loss of a few of them would do. For a region in which it's economic stability and societal funcions rest on the funcioning of the Internet, that is a practical
 question, and it is the one this work focuses on.
 
 Our main contributions are:
@@ -72,38 +72,38 @@ Our main contributions are:
 
 \subsection{Problem Definition}
 \begin{itemize}
-  \item \textbf{What the network represents.} Nodes are ASes registered in the EU/EEA, the UK and Switzerland. Edges
+  \item \textbf{What the network represents:} Nodes are ASes registered in the EU/EEA, the UK and Switzerland. Edges
     are business relationships between them: provider$\to$customer (directed) or peering (undirected).
-  \item \textbf{Goal.} Describe the structure of the European AS-level Internet and measure how it holds up under
+  \item \textbf{Goal:} Describe the structure of the European AS-level Internet and measure how it holds up under
     random failures and targeted attacks.
-  \item \textbf{Questions.} (RQ1) Is the degree distribution heavy-tailed, and is there a core--periphery structure?
+  \item \textbf{Research Questions:} (RQ1) Is the degree distribution heavy-tailed, and is there a core--periphery structure?
     (RQ2) Do degree, betweenness, PageRank and k-core point to the same critical ASes? (RQ3) Do communities match
     countries? (RQ4) How fast does the network fall apart under random failures and targeted attacks on ASes and on
     links, and does the answer change when routes must follow BGP's business rules? (RQ5) How much of the region's
     transit depends on networks outside it?
-  \item \textbf{Previous work.} Albert et al.~\cite{albert2000} studied error and attack tolerance and Cohen
+  \item \textbf{Previous work:} Albert et al.~\cite{albert2000} studied error and attack tolerance and Cohen
     et al.~\cite{cohen2000} explained it with percolation theory, both on global AS maps without relationship types.
     Carmi et al.~\cite{carmi2007} used k-shells to describe the Internet's core. More recently, Xie
     et al.~\cite{xie2025} characterised the core using AS relationships and Nie et al.~\cite{nie2026} studied
     country-level modularity of the AS graph from 2015 to 2024, again worldwide. We expected robustness to random
     failures and fragility to attacks on hubs, perhaps softened by dense peering, and wanted to check this on a current,
     regional graph with typed links.
-  \item \textbf{Data needed.} AS relationships with their type, the country of each AS and, ideally, the
+  \item \textbf{Data needed:} AS relationships with their type, the country of each AS and, ideally, the
     organisation that owns it.
 \end{itemize}
 
 \subsection{Data Acquisition}
-\textbf{Main dataset.} CAIDA AS Relationships (serial-2)~\cite{caida-rel}, snapshot of 1 October 2026, inferred from BGP paths seen by the RouteViews and RIPE RIS collectors. Each line is
+\textbf{Main dataset:} CAIDA AS Relationships (serial-2)~\cite{caida-rel}, snapshot of 1 October 2026, inferred from BGP paths seen by the RouteViews and RIPE RIS collectors. Each line is
 \texttt{AS1|AS2|rel|source}, with rel${}=-1$ when AS1 is a provider of AS2 and rel${}=0$ for peering. The source field
 says how the link was found: \emph{bgp} (seen in BGP paths), \mlp{} (multilateral peering, deduced from both ASes using
 the same IXP route server~\cite{giotsas2013}) or both.
 
-\textbf{Complementary datasets.} The RIPE NCC extended delegation file~\cite{ripe} (24 October 2026) lists every
+\textbf{Complementary datasets:} The RIPE NCC extended delegation file~\cite{ripe} (24 October 2026) lists every
 block of AS numbers RIPE has given out, with its country code and status, and so gives the country of every AS. The CAIDA AS
 Organizations dataset was planned, to link each AS to its owner, but is not used in this version. The
 names of the ASes quoted in the text come from PeeringDB~\cite{peeringdb}.
 
-\textbf{The network.} 17,599 nodes (ASes from 33 countries plus the ``EU'' code, see
+\textbf{The network:} 17,599 nodes (ASes from 33 countries plus the ``EU'' code, see
 Section~\ref{sec:prep}) and 203,806 edges, of which 30,472 are provider--customer (p2c) and 173,334 peering
 (p2p). It is a mixed graph. We use the undirected version for components, communities and robustness, and the
 directed p2c links for customer cones and routing. The in-region graph has 17,640 nodes and we keep its
@@ -112,35 +112,35 @@ largest connected component (99.8\%).
 % =============================================================================
 \section{Methods}
 All the work is done by four Python scripts that build the graph, check it, analyse it and write the numbers for this
-report, using python-igraph for the heavy computations, leidenalg, the \texttt{powerlaw} package and matplotlib. A node
-table with every metric is also exported for Gephi. Seeds are fixed, so a re-run gives the same numbers. The measures,
-models and algorithms are the standard ones from the course textbooks~\cite{barabasi2016,newman2018}, and we only cite
-a paper where we use something they do not cover.
+report, using python-igraph for the heavy computations, leidenalg, the \texttt{powerlaw} package, networkx and matplotlib. A node
+table with every metric is also exported for Gephi. Seeds are fixed, so a re-run gives the same numbers.
 
 \subsection{Scope and Design Choices}\label{sec:scope}
-\textbf{Why this region.} The global AS graph has about 81,000 nodes, far above the 20,000 recommended for the project.
+\textbf{Why this region:} 
 We wanted a coherent bloc rather than an arbitrary sample. The EU/EEA shares one regulatory framework, the UK and
 Switzerland are closely tied to it, and all of them are served by the same regional registry, the RIPE NCC. We cut by the country where each AS is registered, the only per-AS location
-in the data. As planned in our proposal, Russia, Ukraine, Belarus, Moldova and the rest of non-EU Europe are left out.
+in the data. Russia, Ukraine, Belarus, Moldova and the rest of non-EU Europe are left out, in order to simplificy the data.
 
-\textbf{Why three views of the graph.} About 40\% of the peering links are only inferred, and BGP uses
+\textbf{Why three views of the graph:} About 40\% of the peering links are only inferred, and BGP uses
 peering and transit links very differently. So every main result is checked on three versions of the graph: the full
 graph, the graph without \mlp{} links, and the transit-only graph.
 
-\textbf{Why null models.} To tell which properties are genuine and which simply follow from the degree sequence, we
+\textbf{Why null models:} To tell which properties are genuine and which simply follow from the degree sequence, we
 compare with a degree-preserving null model (degree-preserving randomisation, ten edge swaps per
 edge~\cite{barabasi2016}) and, for robustness, also with an Erdős--Rényi graph of the same size.
 
-\textbf{Why the focus on resilience.} It is the question with the clearest practical meaning, for network operators
-and for regulators, and it draws on most of the module: centralities choose the targets, percolation theory predicts the
+\textbf{Why the focus on resilience:} It is the question with the clearest practical meaning, for network operators
+and for regulators. Centralities choose the targets, percolation theory predicts the
 outcome, and communities and the country graph explain it. We therefore spend most of our effort on RQ4 and look at it
 from several angles: node and link removal, theory against simulation, and connectivity against policy-compliant
 reachability.
 
-\textbf{Why Portugal.} We study in Portugal and wanted one country in depth to see what the regional results mean
+\textbf{Why Portugal:} We wanted one country in depth to see what the regional results mean
 locally. Portugal is also a useful test case. It is a small market at the edge of the continent, far from the large
 exchange points, with a few national carriers. A country-by-country treatment of all 34 would have made the report
 long without adding much, so the other countries appear through the country-level graph and the per-country figures.
+
+[TODO: TABLE1 IS APPEARING HERE, YOU HAVE TO ANCHOR IT IN THE RIGHT PLACE]
 
 \subsection{Data Preparation}\label{sec:prep}
 The graph is built in five steps: (1) read the RIPE file and expand the AS-number blocks with status
@@ -149,18 +149,19 @@ self-loops and duplicates (a pair listed as both p2c and p2p keeps p2c); (4) kee
 (5) write nodes, edges and a GraphML file. This snapshot had no malformed lines, duplicates or self-loops. Exploring the
 data sent us back to the build script three times:
 \begin{itemize}
-  \item \textbf{The ``EU'' code.} RIPE registers 382 AS numbers under ``EU'', a pan-European code rather
-    than a country. Our proposal had silently dropped it, and with it historic carriers such as Tele2 (AS1257) and
+  \item \textbf{The ``EU'' code:} RIPE registers 382 AS numbers under ``EU'', a pan-European code rather
+    than a country. A previous data preparation round had dropped it, and with it historic carriers such as Tele2 (AS1257) and
     Vodafone Global Network (AS1273). We keep it as a pseudo-country. This took the graph from 17,454 to 17,599
     nodes: 52 ``EU'' ASes plus 93 ASes that only reach the region through them.
-  \item \textbf{The source of each link.} The first build script dropped CAIDA's source field. Keeping it showed that
+  \item \textbf{The source of each link:} The first build script dropped CAIDA's source field. Keeping it showed that
     70,187 peering links were never seen in a BGP path.
-  \item \textbf{Direction of p2c links.} igraph stores undirected edges with sorted endpoints, so the
+  \item \textbf{Direction of p2c links:} igraph stores undirected edges with sorted endpoints, so the
     provider$\to$customer order was silently lost. We noticed when the customer cones came out absurd, and now store
     the provider of each link explicitly.
 \end{itemize}
 
 \subsection{Exploratory Analysis}
+[TODO: TABLE SHOULD BE HERE BUT IS INSTEAD ABOVE IN THE "WHY PORTUGAL" SUBSECTION, FIX IT]
 \begin{table}[t]
   \centering\footnotesize
   \caption{Global metrics of the graph and of the degree-preserving null model (mean $\pm$ s.d.\ over five
@@ -193,7 +194,7 @@ Modularity (Louvain) & 0.437 & 0.108 $\pm$ 0.001 \\
   \label{fig:ccdf}
 \end{figure}
 
-\textbf{Degrees.} Table~\ref{tab:global} summarises the graph. It is very unequal: the median AS has 2
+\textbf{Degrees:} Table~\ref{tab:global} summarises the graph. It is very unequal: the median AS has 2
 links and 40\% have just one, while the best-connected, AS49544 (i3D.net), has 3,440. 84\% of
 the ASes have no customers in the region (stubs such as companies, universities and small ISPs) and 74\%
 have no peering at all. We tested the tail (Fig.~\ref{fig:ccdf}) with the Clauset--Shalizi--Newman
@@ -203,7 +204,7 @@ $\alpha=1.84\pm0.03$, but a log-normal and a truncated power law fit slightly be
 bends the tail. The distribution is heavy-tailed but not a clean power law, as for the global Internet. The low
 $\alpha$ also reflects the regional cut, which removes the big carriers' links outside Europe.
 
-\textbf{Clustering, mixing and distances.} The network is disassortative ($r=\ensuremath{-}0.32$): small ASes connect to
+\textbf{Clustering, mixing and distances:} The network is disassortative ($r=\ensuremath{-}0.32$): small ASes connect to
 big ones rather than to each other, which is how transit works. The null model gives almost the same value, so this
 follows from the degrees alone. Two properties do not. Transitivity is 71\% higher than in the null
 model, and ASes clearly prefer partners from their own country (assortativity by country 0.28 against
@@ -222,24 +223,24 @@ low-degree ASes to two hubs that are linked to each other. It is a small world: 
 \textbf{Core and periphery.} 41\% of the ASes sit in the 1-shell and only 470 have coreness
 $\geq100$ (Fig.~\ref{fig:kcore}). The nucleus ($k=406$) has 411 ASes and density
 0.9996, so it is almost a clique. That looked suspicious: 269 of its members are British and
-80\% of its links are \mlp. It is essentially the member list of one route server, most likely at LINX in
+80\% of its links are \mlp. It is essentially the member list of one route server, most likely at LINX [TODO: PERHAPHS EXPLAIN THIS A BIT BETTER] in
 London, which CAIDA turns into a clique by assuming every member peers with every other. Without \mlp{} links the top
 core drops to $k=86$ with 144 ASes from many countries, and with transit links only it is
 $k=6$. There is a core--periphery structure (RQ1), but what k-core calls ``the core'' depends heavily on how
 peering was inferred.
 
 \subsection{Analysis and Modelling}
-\textbf{Centralities (RQ2).} Seven measures on the undirected graph: degree, exact betweenness, closeness, PageRank,
-eigenvector centrality and coreness~\cite{newman2018}, and the \textbf{customer cone}~\cite{luckie2013}, the number of ASes reachable by
+\textbf{Centralities (RQ2):} Seven measures on the undirected graph: degree, exact betweenness, closeness, PageRank,
+eigenvector centrality and coreness~\cite{newman2018}, and the customer cone~\cite{luckie2013} [TODO: PERHAPS EXPLAIN THE CUSTOMER CONE MEANING A BIT BETTER], the number of ASes reachable by
 following provider$\to$customer links. The cone is the only one that uses the direction and economic meaning of the
 links. Rankings are compared with Spearman's $\rho$ over the 2,974 ASes with degree $\geq10$ (the many degree-1
-ASes are tied on almost everything) and with the Jaccard index of the top-100 sets.
+ASes are tied on almost everything) and with the Jaccard index of the top-100 sets [TODO: WHAT ARE THESE SETS AND RANKING WE ARE COMPARING?].
 
-\textbf{Communities (RQ3).} Louvain~\cite[Ch.~9]{barabasi2016} with ten seeds, checked with Leiden~\cite{traag2019}, on the
+\textbf{Communities (RQ3):} Louvain~\cite[Ch.~9]{barabasi2016} with ten seeds, checked with Leiden~\cite{traag2019}, on the
 three views of the graph. Communities are compared with countries through normalised mutual information (NMI) and the
-adjusted Rand index (ARI).
+adjusted Rand index (ARI). [TODO: PERHAPS EXPLAIN THIS A BIT BETTER]
 
-\textbf{Node removal (RQ4).} We remove ASes one at a time and track the giant component $S$ as a fraction of the
+\textbf{Node removal (RQ4):} We remove ASes one at a time and track the giant component $S$ as a fraction of the
 original size. Targets are chosen at random (20 runs) or by degree, betweenness, PageRank, coreness and customer cone,
 ranked once (static). Degree and betweenness are also re-ranked as the attack goes on (adaptive~\cite[Ch.~8]{barabasi2016}). Exact adaptive betweenness would take hours, so it is estimated from 1,000 random sources and
 recomputed every 43 removals, up to 20\% of the graph. Each curve is summarised by $f_{50}$ and $f_{10}$, the fraction
@@ -247,45 +248,45 @@ removed before $S$ falls below 50\% and 10\%, and by Schneider's index $R$~\cite
 curve (at most 0.5). Computing a curve naively means a component search after each of 17,599 removals. We instead add
 the nodes back in reverse order with a union-find structure, which gives the whole curve in one pass over the edges.
 
-\textbf{Percolation theory.} For a random graph with a given degree sequence, the giant component survives random
+\textbf{Percolation theory:} For a random graph with a given degree sequence, the giant component survives random
 removal of a fraction $f$ of the nodes as long as $\kappa=\langle k^2\rangle/\langle k\rangle$ stays above 2, which gives
 the threshold $f_c=1-1/(\kappa-1)$, the Molloy--Reed criterion~\cite[Ch.~8]{barabasi2016}, which Cohen
 et al.\ applied to the Internet~\cite{cohen2000}. The theory says when the giant component disappears,
 not how large it is before that, so we read two points off the simulated curves: where the giant component holds less
 than a tenth, and less than half, of the ASes still present.
 
-\textbf{Where robustness comes from.} We repeat random failures and the adaptive degree attack on the graph without
+\textbf{Where robustness comes from:} We repeat random failures and the adaptive degree attack on the graph without
 \mlp{} links, the transit-only graph, the degree-preserving null model and the Erdős--Rényi graph.
 
 \textbf{Link removal.} Links fail too: a broken session, a cut cable, an exchange point going down. We remove links
 at random, by edge betweenness~\cite{newman2018}, and by type (all peering first, or all transit first), and test two
 outage scenarios: every \mlp{} link down (all route servers failing) and every peering link down.
 
-\textbf{Routing policy.} A connected graph is not the same as a working Internet. BGP routes follow the
+\textbf{Routing policy:} A connected graph is not the same as a working Internet. BGP routes follow the
 \emph{valley-free} rule~\cite{gao2001}: a path may climb from customers to providers, cross at most one peering link and
 then only descend. We encode this as a directed ``state'' graph with two copies of each AS, one for the climbing phase
 and one for the descending phase. A search on it finds exactly the valley-free paths. On the intact graph we search
 from every AS. Under attack we use one fixed sample of 500 source ASes and estimate the share of AS pairs that
 can still route to each other, which we compare with the share of pairs that are merely connected.
 
-\textbf{Single points of failure.} We remove each articulation point on its own and record which ASes leave the giant
+\textbf{Single points of failure:} We remove each articulation point on its own and record which ASes leave the giant
 component, and remove each country in turn.
 
-\textbf{Outside dependence (RQ5).} We go back to the raw CAIDA file to count each AS's providers, peers and customers
+\textbf{Outside dependence (RQ5):} We go back to the raw CAIDA file to count each AS's providers, peers and customers
 outside the region.
 
 \subsection{What Did Not Work}
 \begin{itemize}
-  \item \textbf{Label propagation} was our first community method because it is fast. It put
+  \item \textbf{Label propagation:} Was our first community method because it is fast. It put
     79\% of the ASes in one community (93\% without \mlp): with hubs of thousands of
     neighbours, one label floods the graph. We moved to Louvain.
-  \item \textbf{The first power-law fit} chose $k_{\min}=1$ and $\alpha=1.64$, trying to explain the whole
+  \item \textbf{The first power-law fit:} Chose $k_{\min}=1$ and $\alpha=1.64$, trying to explain the whole
     distribution, stubs included. We restricted $k_{\min}$ to the tail and fitted the customer degree separately.
-  \item \textbf{Reading the k-core nucleus at face value.} As shown above, it is mostly an inference artefact.
-  \item \textbf{Our explanation for the high-degree ASes.} We assumed their degree was inflated by \mlp{} links. Only
+  \item \textbf{Reading the k-core nucleus at face value:} As shown above, it is mostly an inference artefact.
+  \item \textbf{Our explanation for the high-degree ASes:} We assumed their degree was inflated by \mlp{} links. Only
     2.4\% of the links of the 50 highest-degree ASes are \mlp, so it is not. The likelier cause is visibility:
     many of these networks feed full tables to the route collectors, so all their peerings show up.
-  \item \textbf{Our first comparison with percolation theory.} We compared the predicted threshold with the point
+  \item \textbf{Our first comparison with percolation theory:} We compared the predicted threshold with the point
     where the giant component holds half of the surviving ASes, and concluded that the theory was badly wrong. It
     predicts where the giant component vanishes, not where it halves. With the right criterion the two roughly agree
     (Section~\ref{sec:nodes}).
@@ -330,8 +331,7 @@ much peering an AS has. Betweenness and customer cone ($\rho=0.84$) measure how 
 Across the two families the link is weak: cone against eigenvector gives $\rho=0.05$, and the top-100
 ASes by degree and by cone overlap with a Jaccard index of only 0.20. PageRank sits in between.
 
-Table~\ref{tab:central} makes this concrete. The highest degrees belong to hosting and gaming networks such as i3D.net
-and Hetzner, with thousands of peers and few customers. The largest cones belong to classic transit carriers. Arelion
+Table~\ref{tab:central} makes this concrete. The highest degrees belong to hosting and gaming networks such as Hetzner and i3D.net, with thousands of peers and few customers. The largest cones belong to classic transit carriers. Arelion
 (AS1299) has 15,822 ASes in its cone (90\% of the graph), followed by GlobalConnect, Orange,
 Deutsche Telekom and Telecom Italia Sparkle. Betweenness mixes both worlds and is very concentrated (Gini
 0.97, with 20\% held by the top 10 ASes).
@@ -392,8 +392,8 @@ from 33 countries, and its most common country (DE) makes up only
 end up together whatever their country. With transit links only, modularity rises to 0.80, NMI to
 0.71, and 78\% of ASes sit in a community dominated by their own country (43\% on
 the full graph). Poland, Spain, Bulgaria, France and Italy each form a community that is over 90\% national, and others
-join neighbours such as Czechia and Slovakia. In short, \textbf{the transit market is national and the peering market
-is European}. Only 24\% of transit links cross a border, against 68\% of peering links.
+join neighbours such as Czechia and Slovakia. In short, the transit market is national and the peering market
+is European. Only 24\% of transit links cross a border, against 68\% of peering links.
 
 \begin{figure}[t]
   \centering
@@ -600,18 +600,18 @@ international peering layer that adds redundancy but cannot replace them.
 
 \subsection{Limitations and Validity}
 \begin{itemize}
-  \item \textbf{Inferred, not observed.} CAIDA infers relationships from BGP paths and reports high accuracy on the
+  \item \textbf{Inferred, not observed:} CAIDA infers relationships from BGP paths and reports high accuracy on the
     links it could validate~\cite{luckie2013}, but peering is under-sampled and \mlp{} peering is an assumption. The
     k-core nucleus changes completely without it. The conclusions on centrality, communities and robustness hold in all
     three views of the graph.
-  \item \textbf{Geographic cut.} We use the country of registration, not of operation, and the cut removes about half
+  \item \textbf{Geographic cut:} We use the country of registration, not of operation, and the cut removes about half
     of these ASes' links, including the big US carriers. Robustness figures are a pessimistic scenario of a Europe cut
     off from outside, and the tail exponents are biased down.
-  \item \textbf{Topology, not traffic.} Every AS counts as one node, from a national carrier to a small company.
+  \item \textbf{Topology, not traffic:} Every AS counts as one node, from a national carrier to a small company.
     Valley-free reachability is closer to real routing but still ignores route preferences and capacity.
-  \item \textbf{Organisations and time.} Without the AS Organizations data, ASes of the same company count as
+  \item \textbf{Organisations and time:} Without the AS Organizations data, ASes of the same company count as
     independent, which overstates redundancy. We study a single snapshot.
-  \item \textbf{Statistical relevance.} Metrics were compared with five degree-preserving null graphs and an
+  \item \textbf{Statistical relevance:} Metrics were compared with five degree-preserving null graphs and an
     Erdős--Rényi graph, communities with ten seeds and random failures with 20 runs. The differences we discuss are far
     outside the spread of the null models. The valley-free values under attack come from 500 sampled sources.
 \end{itemize}
@@ -631,7 +631,7 @@ more slowly than its degrees alone predict, thanks to peering. It falls apart mu
 valley-free rule, because peering cannot replace lost transit. A fifth of the region's ASes also lean on providers from
 outside it (RQ5), and every country, Portugal included, has its own local single points of failure. Natural next steps
 are adding the AS Organizations data to merge ASes of the same company, simulating cascading failures with link
-capacities, and repeating the analysis over several years.
+capacities, and repeating the analysis over several years of data.
 
 \begin{thebibliography}{10}
 \bibitem{albert2000}
