@@ -1,0 +1,2657 @@
+{
+ "seed": 42,
+ "quick": false,
+ "exploratory": {
+  "nodes": 17599,
+  "edges": 203806,
+  "density": 0.001316120507911211,
+  "mean_degree": 23.16108869822149,
+  "median_degree": 2.0,
+  "max_degree": 3440,
+  "edges_p2c": 30472,
+  "edges_p2p": 173334,
+  "share_p2p": 0.8504852653994485,
+  "edges_by_rel_src": {
+   "p2p|bgp": 86992,
+   "p2p|mlp": 70187,
+   "p2c|bgp": 30287,
+   "p2p|bgp,mlp": 16155,
+   "p2c|bgp,mlp": 185
+  },
+  "share_p2p_mlp_only": 0.40492344260214386,
+  "deg1_share": 0.398204443434286,
+  "deg_le2_share": 0.667367464060458,
+  "stubs_no_customers": 14868,
+  "transit_with_customers": 2731,
+  "no_regional_provider": 368,
+  "single_homed_regional": 8502,
+  "share_nodes_without_peers": 0.7414625831013125,
+  "top50_degree_mean_mlp_share": 0.024402748727943794,
+  "avg_path_length": 3.4508059066705203,
+  "diameter": 9,
+  "path_length_hist": {
+   "1": 203806,
+   "2": 13280531,
+   "3": 69375500,
+   "4": 61278654,
+   "5": 9978270,
+   "6": 687785,
+   "7": 46816,
+   "8": 2186,
+   "9": 53
+  },
+  "transitivity": 0.3913769512952709,
+  "avg_local_clustering": 0.29174638139268444,
+  "assortativity_degree": -0.32353387954790697,
+  "assortativity_country": 0.2841483598605379,
+  "p2c_only": {
+   "nodes": 17419,
+   "edges": 30472,
+   "lcc_nodes": 17353,
+   "components": 28
+  },
+  "bgp_only": {
+   "nodes": 17597,
+   "edges": 133619,
+   "lcc_nodes": 17597,
+   "components": 1
+  },
+  "powerlaw": {
+   "degree": {
+    "alpha": 1.640273580829406,
+    "sigma": 0.004826380821376541,
+    "xmin": 1.0,
+    "KS_D": 0.062499410352927276,
+    "n_tail": 17599,
+    "n": 17599,
+    "compare": {
+     "lognormal": {
+      "R": 15.596266053520994,
+      "p": 7.71780609969241e-55
+     },
+     "truncated_power_law": {
+      "R": -13.634309383829255,
+      "p": 0.0
+     },
+     "exponential": {
+      "R": 55.2603481455636,
+      "p": 0.0
+     }
+    }
+   },
+   "n_customers": {
+    "alpha": 1.8434407132995487,
+    "sigma": 0.031110779391642446,
+    "xmin": 6.0,
+    "KS_D": 0.04145681422600522,
+    "n_tail": 735,
+    "n": 2731,
+    "compare": {
+     "lognormal": {
+      "R": -3.210795256772505,
+      "p": 0.0013236820862916991
+     },
+     "truncated_power_law": {
+      "R": -3.6823043055017526,
+      "p": 8.897584147238291e-08
+     },
+     "exponential": {
+      "R": 5.7687676648428425,
+      "p": 7.9853303932847e-09
+     }
+    }
+   },
+   "n_peers": {
+    "alpha": 2.8912926331829443,
+    "sigma": 0.17791784482553596,
+    "xmin": 477.0,
+    "KS_D": 0.09555937754533494,
+    "n_tail": 113,
+    "n": 4550,
+    "compare": {
+     "lognormal": {
+      "R": -0.9644599437090587,
+      "p": 0.3348153815714696
+     },
+     "truncated_power_law": {
+      "R": -1.3637689254700733,
+      "p": 0.03863250197853796
+     },
+     "exponential": {
+      "R": 0.3290284008947538,
+      "p": 0.7421342213073647
+     }
+    }
+   },
+   "degree_tail": {
+    "alpha": 1.6659217920030207,
+    "sigma": 0.013302482427458677,
+    "xmin": 15.0,
+    "n_tail": 2506,
+    "compare": {
+     "lognormal": {
+      "R": -10.109699894690067,
+      "p": 5.0037313654805046e-24
+     },
+     "truncated_power_law": {
+      "R": -12.124910477809644,
+      "p": 0.0
+     }
+    }
+   }
+  },
+  "kcore": {
+   "k_max": 406,
+   "nucleus_size": 411,
+   "nucleus_density": 0.9996083318497418,
+   "nucleus_share_mlp_only": 0.8048490893115813,
+   "nucleus_countries": {
+    "GB": 269,
+    "DE": 20,
+    "NL": 18,
+    "IT": 18,
+    "FR": 10,
+    "CH": 9,
+    "BG": 7,
+    "IE": 7,
+    "IS": 6,
+    "AT": 5,
+    "ES": 5,
+    "SE": 4,
+    "PL": 4,
+    "BE": 4,
+    "LU": 3,
+    "CY": 3,
+    "RO": 3,
+    "GR": 3,
+    "DK": 3,
+    "CZ": 3,
+    "PT": 2,
+    "NO": 2,
+    "LT": 2,
+    "FI": 1
+   },
+   "share_nodes_core_1": 0.4078072617762373,
+   "nodes_core_ge_100": 470,
+   "p2c_only_kmax": 6,
+   "bgp_only": {
+    "k_max": 86,
+    "nucleus_size": 144,
+    "nucleus_density": 0.7814685314685315,
+    "nucleus_countries": {
+     "CH": 21,
+     "GB": 20,
+     "NL": 16,
+     "FR": 16,
+     "IT": 14,
+     "DE": 13,
+     "AT": 9,
+     "BG": 6,
+     "ES": 5,
+     "SE": 4,
+     "RO": 4,
+     "PL": 2,
+     "LT": 2,
+     "DK": 2,
+     "NO": 2,
+     "LU": 2,
+     "PT": 1,
+     "GR": 1,
+     "IS": 1,
+     "CZ": 1,
+     "IE": 1,
+     "BE": 1
+    }
+   }
+  },
+  "null_rewired": {
+   "transitivity": {
+    "mean": 0.22896862682028418,
+    "sd": 0.00041347805323380316
+   },
+   "avg_local_clustering": {
+    "mean": 0.43675140047649325,
+    "sd": 0.002284114903249116
+   },
+   "assortativity_degree": {
+    "mean": -0.3382531159246838,
+    "sd": 0.0003018968224120329
+   },
+   "assortativity_country": {
+    "mean": 0.010906562193277913,
+    "sd": 0.0005388471580848437
+   },
+   "k_max": {
+    "mean": 264.2,
+    "sd": 1.4832396974191326
+   },
+   "avg_path_length_sampled": {
+    "mean": 2.9063755018496007,
+    "sd": 0.020690091344259087
+   },
+   "louvain_Q": {
+    "mean": 0.1078258950189146,
+    "sd": 0.001242927183669342
+   }
+  }
+ },
+ "centrality": {
+  "spearman_all": {
+   "degree": {
+    "degree": 1.0,
+    "betweenness": 0.835,
+    "closeness": 0.729,
+    "pagerank": 0.843,
+    "eigenvector": 0.732,
+    "coreness": 0.986,
+    "customer_cone": 0.519
+   },
+   "betweenness": {
+    "degree": 0.835,
+    "betweenness": 1.0,
+    "closeness": 0.533,
+    "pagerank": 0.803,
+    "eigenvector": 0.536,
+    "coreness": 0.793,
+    "customer_cone": 0.62
+   },
+   "closeness": {
+    "degree": 0.729,
+    "betweenness": 0.533,
+    "closeness": 1.0,
+    "pagerank": 0.435,
+    "eigenvector": 0.966,
+    "coreness": 0.738,
+    "customer_cone": 0.37
+   },
+   "pagerank": {
+    "degree": 0.843,
+    "betweenness": 0.803,
+    "closeness": 0.435,
+    "pagerank": 1.0,
+    "eigenvector": 0.4,
+    "coreness": 0.811,
+    "customer_cone": 0.543
+   },
+   "eigenvector": {
+    "degree": 0.732,
+    "betweenness": 0.536,
+    "closeness": 0.966,
+    "pagerank": 0.4,
+    "eigenvector": 1.0,
+    "coreness": 0.741,
+    "customer_cone": 0.367
+   },
+   "coreness": {
+    "degree": 0.986,
+    "betweenness": 0.793,
+    "closeness": 0.738,
+    "pagerank": 0.811,
+    "eigenvector": 0.741,
+    "coreness": 1.0,
+    "customer_cone": 0.449
+   },
+   "customer_cone": {
+    "degree": 0.519,
+    "betweenness": 0.62,
+    "closeness": 0.37,
+    "pagerank": 0.543,
+    "eigenvector": 0.367,
+    "coreness": 0.449,
+    "customer_cone": 1.0
+   }
+  },
+  "spearman_deg_ge10": {
+   "degree": {
+    "degree": 1.0,
+    "betweenness": 0.421,
+    "closeness": 0.884,
+    "pagerank": 0.902,
+    "eigenvector": 0.902,
+    "coreness": 0.94,
+    "customer_cone": 0.269
+   },
+   "betweenness": {
+    "degree": 0.421,
+    "betweenness": 1.0,
+    "closeness": 0.369,
+    "pagerank": 0.681,
+    "eigenvector": 0.211,
+    "coreness": 0.221,
+    "customer_cone": 0.845
+   },
+   "closeness": {
+    "degree": 0.884,
+    "betweenness": 0.369,
+    "closeness": 1.0,
+    "pagerank": 0.764,
+    "eigenvector": 0.926,
+    "coreness": 0.908,
+    "customer_cone": 0.189
+   },
+   "pagerank": {
+    "degree": 0.902,
+    "betweenness": 0.681,
+    "closeness": 0.764,
+    "pagerank": 1.0,
+    "eigenvector": 0.706,
+    "coreness": 0.752,
+    "customer_cone": 0.524
+   },
+   "eigenvector": {
+    "degree": 0.902,
+    "betweenness": 0.211,
+    "closeness": 0.926,
+    "pagerank": 0.706,
+    "eigenvector": 1.0,
+    "coreness": 0.968,
+    "customer_cone": 0.054
+   },
+   "coreness": {
+    "degree": 0.94,
+    "betweenness": 0.221,
+    "closeness": 0.908,
+    "pagerank": 0.752,
+    "eigenvector": 0.968,
+    "coreness": 1.0,
+    "customer_cone": 0.067
+   },
+   "customer_cone": {
+    "degree": 0.269,
+    "betweenness": 0.845,
+    "closeness": 0.189,
+    "pagerank": 0.524,
+    "eigenvector": 0.054,
+    "coreness": 0.067,
+    "customer_cone": 1.0
+   }
+  },
+  "n_deg_ge10": 2974,
+  "jaccard_top100": {
+   "degree": {
+    "degree": 1.0,
+    "betweenness": 0.3986013986013986,
+    "closeness": 0.8181818181818182,
+    "pagerank": 0.7094017094017094,
+    "eigenvector": 0.36054421768707484,
+    "coreness": 0.36054421768707484,
+    "customer_cone": 0.19760479041916168
+   },
+   "betweenness": {
+    "degree": 0.3986013986013986,
+    "betweenness": 1.0,
+    "closeness": 0.3888888888888889,
+    "pagerank": 0.5151515151515151,
+    "eigenvector": 0.21951219512195122,
+    "coreness": 0.19760479041916168,
+    "customer_cone": 0.2578616352201258
+   },
+   "closeness": {
+    "degree": 0.8181818181818182,
+    "betweenness": 0.3888888888888889,
+    "closeness": 1.0,
+    "pagerank": 0.6528925619834711,
+    "eigenvector": 0.3793103448275862,
+    "coreness": 0.35135135135135137,
+    "customer_cone": 0.1834319526627219
+   },
+   "pagerank": {
+    "degree": 0.7094017094017094,
+    "betweenness": 0.5151515151515151,
+    "closeness": 0.6528925619834711,
+    "pagerank": 1.0,
+    "eigenvector": 0.2903225806451613,
+    "coreness": 0.26582278481012656,
+    "customer_cone": 0.25
+   },
+   "eigenvector": {
+    "degree": 0.36054421768707484,
+    "betweenness": 0.21951219512195122,
+    "closeness": 0.3793103448275862,
+    "pagerank": 0.2903225806451613,
+    "eigenvector": 1.0,
+    "coreness": 0.8181818181818182,
+    "customer_cone": 0.11731843575418995
+   },
+   "coreness": {
+    "degree": 0.36054421768707484,
+    "betweenness": 0.19760479041916168,
+    "closeness": 0.35135135135135137,
+    "pagerank": 0.26582278481012656,
+    "eigenvector": 0.8181818181818182,
+    "coreness": 1.0,
+    "customer_cone": 0.11731843575418995
+   },
+   "customer_cone": {
+    "degree": 0.19760479041916168,
+    "betweenness": 0.2578616352201258,
+    "closeness": 0.1834319526627219,
+    "pagerank": 0.25,
+    "eigenvector": 0.11731843575418995,
+    "coreness": 0.11731843575418995,
+    "customer_cone": 1.0
+   }
+  },
+  "betweenness_gini": 0.9704023368178071,
+  "share_betweenness_top10": 0.19803760303231444,
+  "share_betweenness_top100": 0.5618597180507372,
+  "top15": {
+   "degree": [
+    {
+     "asn": 49544,
+     "name": "i3D.net",
+     "country": "NL",
+     "degree": 3440,
+     "n_customers": 25,
+     "n_peers": 3412,
+     "betweenness": 0.122499,
+     "pagerank": 0.009143,
+     "coreness": 406,
+     "customer_cone": 54
+    },
+    {
+     "asn": 24940,
+     "name": "Hetzner Online",
+     "country": "DE",
+     "degree": 2533,
+     "n_customers": 32,
+     "n_peers": 2496,
+     "betweenness": 0.045303,
+     "pagerank": 0.005924,
+     "coreness": 406,
+     "customer_cone": 87
+    },
+    {
+     "asn": 39120,
+     "name": "Convergenze",
+     "country": "IT",
+     "degree": 2321,
+     "n_customers": 14,
+     "n_peers": 2306,
+     "betweenness": 0.033934,
+     "pagerank": 0.004837,
+     "coreness": 406,
+     "customer_cone": 26
+    },
+    {
+     "asn": 5405,
+     "name": "Inter.link",
+     "country": "DE",
+     "degree": 2089,
+     "n_customers": 180,
+     "n_peers": 1907,
+     "betweenness": 0.025019,
+     "pagerank": 0.004217,
+     "coreness": 406,
+     "customer_cone": 3550
+    },
+    {
+     "asn": 212483,
+     "name": "Level 86",
+     "country": "GB",
+     "degree": 2031,
+     "n_customers": 0,
+     "n_peers": 2031,
+     "betweenness": 0.022299,
+     "pagerank": 0.004151,
+     "coreness": 373,
+     "customer_cone": 1
+    },
+    {
+     "asn": 25091,
+     "name": "IP-Max",
+     "country": "CH",
+     "degree": 1985,
+     "n_customers": 69,
+     "n_peers": 1912,
+     "betweenness": 0.020775,
+     "pagerank": 0.003895,
+     "coreness": 406,
+     "customer_cone": 172
+    },
+    {
+     "asn": 13237,
+     "name": "euNetworks",
+     "country": "DE",
+     "degree": 1926,
+     "n_customers": 166,
+     "n_peers": 1754,
+     "betweenness": 0.0222,
+     "pagerank": 0.004035,
+     "coreness": 406,
+     "customer_cone": 279
+    },
+    {
+     "asn": 39351,
+     "name": "31173 Services",
+     "country": "SE",
+     "degree": 1900,
+     "n_customers": 16,
+     "n_peers": 1883,
+     "betweenness": 0.019201,
+     "pagerank": 0.003655,
+     "coreness": 406,
+     "customer_cone": 49
+    },
+    {
+     "asn": 4455,
+     "name": "BSO",
+     "country": "GB",
+     "degree": 1797,
+     "n_customers": 64,
+     "n_peers": 1730,
+     "betweenness": 0.01917,
+     "pagerank": 0.003507,
+     "coreness": 406,
+     "customer_cone": 168
+    },
+    {
+     "asn": 8218,
+     "name": "Zayo Europe",
+     "country": "FR",
+     "degree": 1771,
+     "n_customers": 133,
+     "n_peers": 1636,
+     "betweenness": 0.028667,
+     "pagerank": 0.004135,
+     "coreness": 243,
+     "customer_cone": 424
+    },
+    {
+     "asn": 29075,
+     "name": "IELO",
+     "country": "FR",
+     "degree": 1711,
+     "n_customers": 102,
+     "n_peers": 1605,
+     "betweenness": 0.014468,
+     "pagerank": 0.00326,
+     "coreness": 406,
+     "customer_cone": 204
+    },
+    {
+     "asn": 41327,
+     "name": "Fiber Telecom",
+     "country": "IT",
+     "degree": 1704,
+     "n_customers": 141,
+     "n_peers": 1559,
+     "betweenness": 0.015663,
+     "pagerank": 0.003339,
+     "coreness": 406,
+     "customer_cone": 186
+    },
+    {
+     "asn": 12779,
+     "name": "IT.Gate",
+     "country": "IT",
+     "degree": 1639,
+     "n_customers": 42,
+     "n_peers": 1596,
+     "betweenness": 0.010111,
+     "pagerank": 0.002907,
+     "coreness": 406,
+     "customer_cone": 74
+    },
+    {
+     "asn": 33891,
+     "name": "Core-Backbone",
+     "country": "DE",
+     "degree": 1619,
+     "n_customers": 244,
+     "n_peers": 1373,
+     "betweenness": 0.033459,
+     "pagerank": 0.00425,
+     "coreness": 286,
+     "customer_cone": 3845
+    },
+    {
+     "asn": 34927,
+     "name": "iFog",
+     "country": "CH",
+     "degree": 1582,
+     "n_customers": 104,
+     "n_peers": 1468,
+     "betweenness": 0.01452,
+     "pagerank": 0.003112,
+     "coreness": 406,
+     "customer_cone": 553
+    }
+   ],
+   "betweenness": [
+    {
+     "asn": 49544,
+     "name": "i3D.net",
+     "country": "NL",
+     "degree": 3440,
+     "n_customers": 25,
+     "n_peers": 3412,
+     "betweenness": 0.122499,
+     "pagerank": 0.009143,
+     "coreness": 406,
+     "customer_cone": 54
+    },
+    {
+     "asn": 8220,
+     "name": "Colt",
+     "country": "GB",
+     "degree": 1148,
+     "n_customers": 776,
+     "n_peers": 371,
+     "betweenness": 0.069521,
+     "pagerank": 0.007081,
+     "coreness": 123,
+     "customer_cone": 1239
+    },
+    {
+     "asn": 1299,
+     "name": "Arelion (Twelve99)",
+     "country": "SE",
+     "degree": 1197,
+     "n_customers": 1166,
+     "n_peers": 31,
+     "betweenness": 0.068162,
+     "pagerank": 0.004808,
+     "coreness": 159,
+     "customer_cone": 15822
+    },
+    {
+     "asn": 24940,
+     "name": "Hetzner Online",
+     "country": "DE",
+     "degree": 2533,
+     "n_customers": 32,
+     "n_peers": 2496,
+     "betweenness": 0.045303,
+     "pagerank": 0.005924,
+     "coreness": 406,
+     "customer_cone": 87
+    },
+    {
+     "asn": 39120,
+     "name": "Convergenze",
+     "country": "IT",
+     "degree": 2321,
+     "n_customers": 14,
+     "n_peers": 2306,
+     "betweenness": 0.033934,
+     "pagerank": 0.004837,
+     "coreness": 406,
+     "customer_cone": 26
+    },
+    {
+     "asn": 33891,
+     "name": "Core-Backbone",
+     "country": "DE",
+     "degree": 1619,
+     "n_customers": 244,
+     "n_peers": 1373,
+     "betweenness": 0.033459,
+     "pagerank": 0.00425,
+     "coreness": 286,
+     "customer_cone": 3845
+    },
+    {
+     "asn": 12741,
+     "name": "Netia",
+     "country": "PL",
+     "degree": 917,
+     "n_customers": 417,
+     "n_peers": 499,
+     "betweenness": 0.032624,
+     "pagerank": 0.003476,
+     "coreness": 406,
+     "customer_cone": 534
+    },
+    {
+     "asn": 8218,
+     "name": "Zayo Europe",
+     "country": "FR",
+     "degree": 1771,
+     "n_customers": 133,
+     "n_peers": 1636,
+     "betweenness": 0.028667,
+     "pagerank": 0.004135,
+     "coreness": 243,
+     "customer_cone": 424
+    },
+    {
+     "asn": 3320,
+     "name": "Deutsche Telekom",
+     "country": "DE",
+     "degree": 625,
+     "n_customers": 584,
+     "n_peers": 41,
+     "betweenness": 0.02622,
+     "pagerank": 0.003371,
+     "coreness": 78,
+     "customer_cone": 7827
+    },
+    {
+     "asn": 5405,
+     "name": "Inter.link",
+     "country": "DE",
+     "degree": 2089,
+     "n_customers": 180,
+     "n_peers": 1907,
+     "betweenness": 0.025019,
+     "pagerank": 0.004217,
+     "coreness": 406,
+     "customer_cone": 3550
+    },
+    {
+     "asn": 9002,
+     "name": "RETN",
+     "country": "GB",
+     "degree": 678,
+     "n_customers": 506,
+     "n_peers": 172,
+     "betweenness": 0.024629,
+     "pagerank": 0.002641,
+     "coreness": 115,
+     "customer_cone": 4761
+    },
+    {
+     "asn": 3303,
+     "name": "Swisscom",
+     "country": "CH",
+     "degree": 791,
+     "n_customers": 163,
+     "n_peers": 627,
+     "betweenness": 0.02374,
+     "pagerank": 0.002672,
+     "coreness": 123,
+     "customer_cone": 711
+    },
+    {
+     "asn": 212483,
+     "name": "Level 86",
+     "country": "GB",
+     "degree": 2031,
+     "n_customers": 0,
+     "n_peers": 2031,
+     "betweenness": 0.022299,
+     "pagerank": 0.004151,
+     "coreness": 373,
+     "customer_cone": 1
+    },
+    {
+     "asn": 13237,
+     "name": "euNetworks",
+     "country": "DE",
+     "degree": 1926,
+     "n_customers": 166,
+     "n_peers": 1754,
+     "betweenness": 0.0222,
+     "pagerank": 0.004035,
+     "coreness": 406,
+     "customer_cone": 279
+    },
+    {
+     "asn": 25091,
+     "name": "IP-Max",
+     "country": "CH",
+     "degree": 1985,
+     "n_customers": 69,
+     "n_peers": 1912,
+     "betweenness": 0.020775,
+     "pagerank": 0.003895,
+     "coreness": 406,
+     "customer_cone": 172
+    }
+   ],
+   "customer_cone": [
+    {
+     "asn": 1299,
+     "name": "Arelion (Twelve99)",
+     "country": "SE",
+     "degree": 1197,
+     "n_customers": 1166,
+     "n_peers": 31,
+     "betweenness": 0.068162,
+     "pagerank": 0.004808,
+     "coreness": 159,
+     "customer_cone": 15822
+    },
+    {
+     "asn": 12552,
+     "name": "GlobalConnect (AS12552)",
+     "country": "SE",
+     "degree": 985,
+     "n_customers": 163,
+     "n_peers": 821,
+     "betweenness": 0.020308,
+     "pagerank": 0.002539,
+     "coreness": 406,
+     "customer_cone": 10756
+    },
+    {
+     "asn": 6797,
+     "name": "GlobalConnect (AS6797)",
+     "country": "SE",
+     "degree": 502,
+     "n_customers": 466,
+     "n_peers": 34,
+     "betweenness": 0.002209,
+     "pagerank": 0.001053,
+     "coreness": 96,
+     "customer_cone": 10583
+    },
+    {
+     "asn": 5511,
+     "name": "Orange",
+     "country": "FR",
+     "degree": 193,
+     "n_customers": 178,
+     "n_peers": 15,
+     "betweenness": 0.005025,
+     "pagerank": 0.000774,
+     "coreness": 67,
+     "customer_cone": 9360
+    },
+    {
+     "asn": 31027,
+     "name": "GlobalConnect (AS31027)",
+     "country": "DK",
+     "degree": 318,
+     "n_customers": 246,
+     "n_peers": 69,
+     "betweenness": 0.016577,
+     "pagerank": 0.001766,
+     "coreness": 85,
+     "customer_cone": 7973
+    },
+    {
+     "asn": 3320,
+     "name": "Deutsche Telekom",
+     "country": "DE",
+     "degree": 625,
+     "n_customers": 584,
+     "n_peers": 41,
+     "betweenness": 0.02622,
+     "pagerank": 0.003371,
+     "coreness": 78,
+     "customer_cone": 7827
+    },
+    {
+     "asn": 6762,
+     "name": "Telecom Italia Sparkle",
+     "country": "IT",
+     "degree": 303,
+     "n_customers": 285,
+     "n_peers": 18,
+     "betweenness": 0.006086,
+     "pagerank": 0.000915,
+     "coreness": 84,
+     "customer_cone": 7187
+    },
+    {
+     "asn": 35625,
+     "name": "Eurofiber France",
+     "country": "FR",
+     "degree": 538,
+     "n_customers": 62,
+     "n_peers": 473,
+     "betweenness": 0.004345,
+     "pagerank": 0.001209,
+     "coreness": 118,
+     "customer_cone": 6803
+    },
+    {
+     "asn": 200020,
+     "name": "NBIP",
+     "country": "NL",
+     "degree": 78,
+     "n_customers": 19,
+     "n_peers": 59,
+     "betweenness": 8.8e-05,
+     "pagerank": 0.000147,
+     "coreness": 67,
+     "customer_cone": 6722
+    },
+    {
+     "asn": 39686,
+     "name": "Eurofiber",
+     "country": "NL",
+     "degree": 320,
+     "n_customers": 261,
+     "n_peers": 57,
+     "betweenness": 0.006721,
+     "pagerank": 0.000984,
+     "coreness": 96,
+     "customer_cone": 6694
+    },
+    {
+     "asn": 9002,
+     "name": "RETN",
+     "country": "GB",
+     "degree": 678,
+     "n_customers": 506,
+     "n_peers": 172,
+     "betweenness": 0.024629,
+     "pagerank": 0.002641,
+     "coreness": 115,
+     "customer_cone": 4761
+    },
+    {
+     "asn": 12956,
+     "name": "Telxius",
+     "country": "ES",
+     "degree": 69,
+     "n_customers": 49,
+     "n_peers": 20,
+     "betweenness": 0.002333,
+     "pagerank": 0.000297,
+     "coreness": 37,
+     "customer_cone": 4078
+    },
+    {
+     "asn": 33891,
+     "name": "Core-Backbone",
+     "country": "DE",
+     "degree": 1619,
+     "n_customers": 244,
+     "n_peers": 1373,
+     "betweenness": 0.033459,
+     "pagerank": 0.00425,
+     "coreness": 286,
+     "customer_cone": 3845
+    },
+    {
+     "asn": 5405,
+     "name": "Inter.link",
+     "country": "DE",
+     "degree": 2089,
+     "n_customers": 180,
+     "n_peers": 1907,
+     "betweenness": 0.025019,
+     "pagerank": 0.004217,
+     "coreness": 406,
+     "customer_cone": 3550
+    },
+    {
+     "asn": 8657,
+     "name": "MEO (AS8657)",
+     "country": "PT",
+     "degree": 82,
+     "n_customers": 4,
+     "n_peers": 75,
+     "betweenness": 0.0019,
+     "pagerank": 0.000203,
+     "coreness": 72,
+     "customer_cone": 2803
+    }
+   ]
+  }
+ },
+ "communities": {
+  "full": {
+   "nodes": 17599,
+   "edges": 203806,
+   "Q_country_partition": 0.24414638015640555,
+   "louvain": {
+    "Q_mean": 0.4374393591813284,
+    "Q_sd": 0.0030175234054011964,
+    "n_comm_mean": 116.4,
+    "NMI_mean": 0.4280677933194482,
+    "ARI_mean": 0.2414477265396371,
+    "n_comm_ge_100": 10
+   },
+   "leiden": {
+    "Q_mean": 0.43870802561582706,
+    "n_comm_mean": 110.7,
+    "NMI_mean": 0.43848638644307114
+   },
+   "label_propagation": {
+    "Q": 0.37574660132855725,
+    "n_comm": 105,
+    "largest_comm_share": 0.7948178873799647,
+    "NMI": 0.18201956892563467
+   },
+   "purity": 0.4334905392351838,
+   "top_communities": [
+    {
+     "size": 4230,
+     "n_countries": 33,
+     "countries": {
+      "DE": 987,
+      "NL": 693,
+      "FR": 656,
+      "CH": 370
+     }
+    },
+    {
+     "size": 3030,
+     "n_countries": 26,
+     "countries": {
+      "PL": 1984,
+      "CZ": 494,
+      "SK": 168,
+      "DE": 107
+     }
+    },
+    {
+     "size": 2860,
+     "n_countries": 31,
+     "countries": {
+      "DE": 796,
+      "ES": 559,
+      "FR": 416,
+      "GB": 379
+     }
+    },
+    {
+     "size": 2034,
+     "n_countries": 32,
+     "countries": {
+      "SE": 507,
+      "DK": 258,
+      "FI": 248,
+      "NO": 223
+     }
+    },
+    {
+     "size": 1241,
+     "n_countries": 30,
+     "countries": {
+      "GB": 623,
+      "ES": 115,
+      "BG": 88,
+      "DE": 63
+     }
+    },
+    {
+     "size": 1182,
+     "n_countries": 26,
+     "countries": {
+      "IT": 853,
+      "GB": 70,
+      "DE": 40,
+      "NL": 30
+     }
+    },
+    {
+     "size": 1023,
+     "n_countries": 31,
+     "countries": {
+      "AT": 257,
+      "SI": 248,
+      "HU": 207,
+      "HR": 129
+     }
+    },
+    {
+     "size": 769,
+     "n_countries": 16,
+     "countries": {
+      "RO": 734,
+      "BE": 12,
+      "PT": 3,
+      "GB": 3
+     }
+    },
+    {
+     "size": 581,
+     "n_countries": 10,
+     "countries": {
+      "BG": 420,
+      "GR": 144,
+      "GB": 6,
+      "CY": 3
+     }
+    },
+    {
+     "size": 238,
+     "n_countries": 25,
+     "countries": {
+      "GB": 97,
+      "DE": 43,
+      "PL": 14,
+      "EE": 10
+     }
+    },
+    {
+     "size": 75,
+     "n_countries": 7,
+     "countries": {
+      "GB": 54,
+      "FR": 14,
+      "NL": 2,
+      "DE": 2
+     }
+    },
+    {
+     "size": 19,
+     "n_countries": 1,
+     "countries": {
+      "ES": 19
+     }
+    }
+   ]
+  },
+  "bgp_only": {
+   "nodes": 17597,
+   "edges": 133619,
+   "Q_country_partition": 0.24358707908931074,
+   "louvain": {
+    "Q_mean": 0.3583087150520803,
+    "Q_sd": 0.0009663406696895449,
+    "n_comm_mean": 31.0,
+    "NMI_mean": 0.5277688574642183,
+    "ARI_mean": 0.3887991978606516,
+    "n_comm_ge_100": 15
+   },
+   "leiden": {
+    "Q_mean": 0.36101424749913474,
+    "n_comm_mean": 31.4,
+    "NMI_mean": 0.5191549300367015
+   },
+   "label_propagation": {
+    "Q": 0.02129361485986219,
+    "n_comm": 86,
+    "largest_comm_share": 0.9302722054895721,
+    "NMI": 0.13088791233417893
+   },
+   "purity": 0.5614593396601694,
+   "top_communities": [
+    {
+     "size": 2316,
+     "n_countries": 28,
+     "countries": {
+      "PL": 2014,
+      "DE": 91,
+      "GB": 37,
+      "HU": 29
+     }
+    },
+    {
+     "size": 2116,
+     "n_countries": 29,
+     "countries": {
+      "NL": 728,
+      "FR": 587,
+      "DE": 169,
+      "BE": 100
+     }
+    },
+    {
+     "size": 1998,
+     "n_countries": 27,
+     "countries": {
+      "DE": 902,
+      "GB": 323,
+      "CH": 284,
+      "PT": 87
+     }
+    },
+    {
+     "size": 1769,
+     "n_countries": 32,
+     "countries": {
+      "SE": 431,
+      "FI": 224,
+      "NO": 212,
+      "LV": 212
+     }
+    },
+    {
+     "size": 1616,
+     "n_countries": 26,
+     "countries": {
+      "CZ": 518,
+      "AT": 390,
+      "HU": 193,
+      "SK": 176
+     }
+    },
+    {
+     "size": 1475,
+     "n_countries": 20,
+     "countries": {
+      "IT": 863,
+      "GR": 180,
+      "ES": 70,
+      "DE": 67
+     }
+    },
+    {
+     "size": 1451,
+     "n_countries": 28,
+     "countries": {
+      "GB": 854,
+      "SE": 88,
+      "DE": 80,
+      "IS": 66
+     }
+    },
+    {
+     "size": 1321,
+     "n_countries": 32,
+     "countries": {
+      "DE": 621,
+      "CH": 301,
+      "AT": 149,
+      "FR": 46
+     }
+    },
+    {
+     "size": 937,
+     "n_countries": 28,
+     "countries": {
+      "RO": 757,
+      "GB": 50,
+      "LT": 25,
+      "BE": 16
+     }
+    },
+    {
+     "size": 746,
+     "n_countries": 12,
+     "countries": {
+      "ES": 707,
+      "GB": 17,
+      "DE": 6,
+      "PT": 3
+     }
+    },
+    {
+     "size": 551,
+     "n_countries": 10,
+     "countries": {
+      "BG": 527,
+      "GB": 9,
+      "CY": 3,
+      "GR": 3
+     }
+    },
+    {
+     "size": 339,
+     "n_countries": 26,
+     "countries": {
+      "GB": 98,
+      "DE": 57,
+      "FR": 39,
+      "NL": 20
+     }
+    }
+   ]
+  },
+  "p2c_only": {
+   "nodes": 17353,
+   "edges": 30433,
+   "Q_country_partition": 0.6855604051547525,
+   "louvain": {
+    "Q_mean": 0.798900639450107,
+    "Q_sd": 0.0006015207532995606,
+    "n_comm_mean": 28.9,
+    "NMI_mean": 0.706745809874845,
+    "ARI_mean": 0.6636186127382108,
+    "n_comm_ge_100": 27
+   },
+   "leiden": {
+    "Q_mean": 0.8039499715693434,
+    "n_comm_mean": 30.0,
+    "NMI_mean": 0.7092375726996892
+   },
+   "label_propagation": {
+    "Q": 0.6054174063110557,
+    "n_comm": 730,
+    "largest_comm_share": 0.033423615513167755,
+    "NMI": 0.557314804988816
+   },
+   "purity": 0.7772143145277474,
+   "top_communities": [
+    {
+     "size": 2066,
+     "n_countries": 28,
+     "countries": {
+      "DE": 1671,
+      "GB": 98,
+      "FR": 63,
+      "CH": 53
+     }
+    },
+    {
+     "size": 2014,
+     "n_countries": 17,
+     "countries": {
+      "PL": 1990,
+      "CZ": 4,
+      "DE": 2,
+      "PT": 2
+     }
+    },
+    {
+     "size": 987,
+     "n_countries": 23,
+     "countries": {
+      "NL": 716,
+      "BE": 113,
+      "GB": 33,
+      "DE": 32
+     }
+    },
+    {
+     "size": 987,
+     "n_countries": 17,
+     "countries": {
+      "IT": 917,
+      "FR": 27,
+      "GB": 10,
+      "NL": 7
+     }
+    },
+    {
+     "size": 950,
+     "n_countries": 24,
+     "countries": {
+      "RO": 833,
+      "GB": 54,
+      "LT": 11,
+      "DE": 8
+     }
+    },
+    {
+     "size": 913,
+     "n_countries": 15,
+     "countries": {
+      "FR": 847,
+      "EU": 30,
+      "CH": 12,
+      "GB": 9
+     }
+    },
+    {
+     "size": 829,
+     "n_countries": 12,
+     "countries": {
+      "ES": 788,
+      "GB": 19,
+      "LU": 4,
+      "IE": 3
+     }
+    },
+    {
+     "size": 740,
+     "n_countries": 29,
+     "countries": {
+      "GB": 178,
+      "FR": 125,
+      "DE": 91,
+      "LU": 66
+     }
+    },
+    {
+     "size": 726,
+     "n_countries": 16,
+     "countries": {
+      "CZ": 514,
+      "SK": 178,
+      "GB": 12,
+      "SE": 3
+     }
+    },
+    {
+     "size": 712,
+     "n_countries": 31,
+     "countries": {
+      "GB": 201,
+      "DE": 132,
+      "FR": 67,
+      "NL": 43
+     }
+    },
+    {
+     "size": 674,
+     "n_countries": 19,
+     "countries": {
+      "SE": 540,
+      "EE": 77,
+      "GB": 11,
+      "FI": 10
+     }
+    },
+    {
+     "size": 633,
+     "n_countries": 11,
+     "countries": {
+      "BG": 604,
+      "GB": 10,
+      "CY": 3,
+      "GR": 3
+     }
+    }
+   ]
+  }
+ },
+ "outside": {
+  "crossing_links": 191346,
+  "internal_links": 203806,
+  "share_links_internal": 0.515766084949589,
+  "classes": {
+   "mixed": 3517,
+   "regional only": 13714,
+   "no provider": 72,
+   "external only": 296
+  },
+  "share_with_any_external_provider": 0.2166600375021308,
+  "share_of_multihomed_with_external": 0.3517189270872686,
+  "clique_in_graph": [
+   1299,
+   3320,
+   5511,
+   6762,
+   6830,
+   12956
+  ],
+  "clique_ripe_but_not_region": {
+   "286": "US",
+   "3257": "US"
+  },
+  "external_provider_registry_share": {
+   "outside RIPE": 0.834902794653706,
+   "US": 0.10024301336573511,
+   "RU": 0.020352369380315916,
+   "IL": 0.008201701093560146
+  },
+  "top_external_providers": [
+   {
+    "asn": 174,
+    "name": "Cogent Communications",
+    "registry_country": "outside RIPE",
+    "european_customers": 1691
+   },
+   {
+    "asn": 3356,
+    "name": "Lumen",
+    "registry_country": "outside RIPE",
+    "european_customers": 881
+   },
+   {
+    "asn": 3257,
+    "name": "GTT Communications",
+    "registry_country": "US",
+    "european_customers": 614
+   },
+   {
+    "asn": 2914,
+    "name": "NTT Global IP Network",
+    "registry_country": "outside RIPE",
+    "european_customers": 388
+   },
+   {
+    "asn": 6939,
+    "name": "Hurricane Electric",
+    "registry_country": "outside RIPE",
+    "european_customers": 381
+   },
+   {
+    "asn": 6461,
+    "name": "Zayo",
+    "registry_country": "outside RIPE",
+    "european_customers": 285
+   },
+   {
+    "asn": 13335,
+    "name": "Cloudflare",
+    "registry_country": "outside RIPE",
+    "european_customers": 156
+   },
+   {
+    "asn": 6453,
+    "name": "Tata Communications",
+    "registry_country": "outside RIPE",
+    "european_customers": 153
+   },
+   {
+    "asn": 20473,
+    "name": "The Constant Company (Vultr)",
+    "registry_country": "outside RIPE",
+    "european_customers": 113
+   },
+   {
+    "asn": 32787,
+    "name": "Akamai Prolexic",
+    "registry_country": "outside RIPE",
+    "european_customers": 108
+   }
+  ],
+  "by_country": [
+   {
+    "country": "AT",
+    "n": 605,
+    "any_ext": 0.1438,
+    "only_ext": 0.005
+   },
+   {
+    "country": "AX",
+    "n": 1,
+    "any_ext": 1.0,
+    "only_ext": 0.0
+   },
+   {
+    "country": "BE",
+    "n": 245,
+    "any_ext": 0.3265,
+    "only_ext": 0.0163
+   },
+   {
+    "country": "BG",
+    "n": 655,
+    "any_ext": 0.1328,
+    "only_ext": 0.0
+   },
+   {
+    "country": "CH",
+    "n": 710,
+    "any_ext": 0.238,
+    "only_ext": 0.007
+   },
+   {
+    "country": "CY",
+    "n": 106,
+    "any_ext": 0.3962,
+    "only_ext": 0.0377
+   },
+   {
+    "country": "CZ",
+    "n": 565,
+    "any_ext": 0.108,
+    "only_ext": 0.0035
+   },
+   {
+    "country": "DE",
+    "n": 2218,
+    "any_ext": 0.2299,
+    "only_ext": 0.0059
+   },
+   {
+    "country": "DK",
+    "n": 311,
+    "any_ext": 0.1318,
+    "only_ext": 0.0032
+   },
+   {
+    "country": "EE",
+    "n": 162,
+    "any_ext": 0.2531,
+    "only_ext": 0.0247
+   },
+   {
+    "country": "ES",
+    "n": 892,
+    "any_ext": 0.2108,
+    "only_ext": 0.0123
+   },
+   {
+    "country": "EU",
+    "n": 52,
+    "any_ext": 0.1346,
+    "only_ext": 0.0192
+   },
+   {
+    "country": "FI",
+    "n": 281,
+    "any_ext": 0.0925,
+    "only_ext": 0.0071
+   },
+   {
+    "country": "FR",
+    "n": 1259,
+    "any_ext": 0.3423,
+    "only_ext": 0.0207
+   },
+   {
+    "country": "GB",
+    "n": 1693,
+    "any_ext": 0.4536,
+    "only_ext": 0.0827
+   },
+   {
+    "country": "GR",
+    "n": 207,
+    "any_ext": 0.2077,
+    "only_ext": 0.0097
+   },
+   {
+    "country": "HR",
+    "n": 140,
+    "any_ext": 0.1714,
+    "only_ext": 0.0071
+   },
+   {
+    "country": "HU",
+    "n": 235,
+    "any_ext": 0.0809,
+    "only_ext": 0.0128
+   },
+   {
+    "country": "IE",
+    "n": 163,
+    "any_ext": 0.4233,
+    "only_ext": 0.092
+   },
+   {
+    "country": "IS",
+    "n": 69,
+    "any_ext": 0.1739,
+    "only_ext": 0.0145
+   },
+   {
+    "country": "IT",
+    "n": 1056,
+    "any_ext": 0.232,
+    "only_ext": 0.0227
+   },
+   {
+    "country": "LI",
+    "n": 24,
+    "any_ext": 0.125,
+    "only_ext": 0.0
+   },
+   {
+    "country": "LT",
+    "n": 163,
+    "any_ext": 0.2577,
+    "only_ext": 0.0061
+   },
+   {
+    "country": "LU",
+    "n": 99,
+    "any_ext": 0.3636,
+    "only_ext": 0.0303
+   },
+   {
+    "country": "LV",
+    "n": 243,
+    "any_ext": 0.1152,
+    "only_ext": 0.0
+   },
+   {
+    "country": "MT",
+    "n": 31,
+    "any_ext": 0.3548,
+    "only_ext": 0.0323
+   },
+   {
+    "country": "NL",
+    "n": 955,
+    "any_ext": 0.2681,
+    "only_ext": 0.0094
+   },
+   {
+    "country": "NO",
+    "n": 275,
+    "any_ext": 0.1345,
+    "only_ext": 0.0036
+   },
+   {
+    "country": "PL",
+    "n": 2096,
+    "any_ext": 0.1126,
+    "only_ext": 0.0038
+   },
+   {
+    "country": "PT",
+    "n": 124,
+    "any_ext": 0.1855,
+    "only_ext": 0.0323
+   },
+   {
+    "country": "RO",
+    "n": 896,
+    "any_ext": 0.0826,
+    "only_ext": 0.0045
+   },
+   {
+    "country": "SE",
+    "n": 619,
+    "any_ext": 0.1195,
+    "only_ext": 0.0016
+   },
+   {
+    "country": "SI",
+    "n": 259,
+    "any_ext": 0.0888,
+    "only_ext": 0.0077
+   },
+   {
+    "country": "SK",
+    "n": 190,
+    "any_ext": 0.1,
+    "only_ext": 0.0
+   }
+  ]
+ },
+ "robustness": {
+  "strategies": {
+   "random": {
+    "R": 0.4010430801761981,
+    "f_50": 0.3750781294391727,
+    "f_10": 0.7757258935166771,
+    "S_at_1pct": 0.9858656741860334,
+    "S_at_5pct": 0.928888005000284,
+    "sd_R": 0.006365659207869735
+   },
+   "degree": {
+    "R": 0.04322241860121495,
+    "f_50": 0.03488834592874595,
+    "f_10": 0.08682311494971305,
+    "S_at_1pct": 0.8461844422978578,
+    "S_at_5pct": 0.2986533325757145
+   },
+   "degree_adaptive": {
+    "R": 0.028409110189403272,
+    "f_50": 0.030058526052616625,
+    "f_10": 0.04824137735098585,
+    "S_at_1pct": 0.8244786635604295,
+    "S_at_5pct": 0.042388772089323255
+   },
+   "betweenness": {
+    "R": 0.028979513332547106,
+    "f_50": 0.017898744246832205,
+    "f_10": 0.0695494062162623,
+    "S_at_1pct": 0.6429342576282744,
+    "S_at_5pct": 0.184044547985681
+   },
+   "pagerank": {
+    "R": 0.0281347860160543,
+    "f_50": 0.029717597590772204,
+    "f_10": 0.053753054150804024,
+    "S_at_1pct": 0.6708335700892096,
+    "S_at_5pct": 0.15819080629581225
+   },
+   "coreness": {
+    "R": 0.07551980960026511,
+    "f_50": 0.06341269390306267,
+    "f_10": 0.15364509347121996,
+    "S_at_1pct": 0.9174384908233423,
+    "S_at_5pct": 0.5584976419114722
+   },
+   "customer_cone": {
+    "R": 0.03744534490797849,
+    "f_50": 0.01943292232513211,
+    "f_10": 0.10580146599238593,
+    "S_at_1pct": 0.7220864821864879,
+    "S_at_5pct": 0.22643332007500427
+   },
+   "betweenness_adaptive": {
+    "R": null,
+    "f_50": 0.01869424399113586,
+    "f_10": 0.0326723109267572,
+    "S_at_1pct": 0.6811182453548497,
+    "S_at_5pct": 0.017841922836524804
+   }
+  },
+  "variants": {
+   "full": {
+    "nodes": 17599,
+    "edges": 203806,
+    "R_random": 0.4033058805645984,
+    "R_attack": 0.028383439013009486,
+    "f50_random": 0.3776919143133133,
+    "f50_attack": 0.030058526052616625,
+    "S_at_1pct_attack": 0.8244786635604295,
+    "kappa": 526.1144519788427,
+    "fc_theory": 0.9980956532500075,
+    "f_giant_half": 0.7331098357861242,
+    "f_giant_tenth": 0.9762486504915052
+   },
+   "bgp_only": {
+    "nodes": 17597,
+    "edges": 133619,
+    "R_random": 0.4013771862683215,
+    "R_attack": 0.016757332849731844,
+    "f50_random": 0.37574586577257485,
+    "f50_attack": 0.015229868727624028,
+    "S_at_1pct_attack": 0.7122236744899699,
+    "kappa": 529.9747790359155,
+    "fc_theory": 0.9981095507014105,
+    "f_giant_half": 0.7359208956072057,
+    "f_giant_tenth": 0.9827243280104563
+   },
+   "p2c_only": {
+    "nodes": 17353,
+    "edges": 30433,
+    "R_random": 0.37307155741922493,
+    "R_attack": 0.011501610606587078,
+    "f50_random": 0.34754797441364604,
+    "f50_attack": 0.00916268080447185,
+    "S_at_1pct_attack": 0.47398144413069787,
+    "kappa": 92.17901619952025,
+    "fc_theory": 0.9890325642710185,
+    "f_giant_half": 0.6198928139226647,
+    "f_giant_tenth": 0.8400276609231833
+   },
+   "rewired": {
+    "nodes": 17569,
+    "edges": 203791,
+    "R_random": 0.4038003016434123,
+    "R_attack": 0.01973762178796646,
+    "f50_random": 0.37349877625362854,
+    "f50_attack": 0.015481814559735898,
+    "S_at_1pct_attack": 0.5887073823211338,
+    "kappa": 526.1531029338881,
+    "fc_theory": 0.9980957934087921,
+    "f_giant_half": 0.7525755592236325,
+    "f_giant_tenth": 0.9907792133872161
+   },
+   "erdos_renyi": {
+    "nodes": 17599,
+    "edges": 203806,
+    "R_random": 0.49695000433626885,
+    "R_attack": 0.45943638204161763,
+    "f50_random": 0.5000284107051537,
+    "f50_attack": 0.49974430365361666,
+    "S_at_1pct_attack": 0.9900562531962044,
+    "kappa": 24.168130477022263,
+    "fc_theory": 0.9568372596575376,
+    "f_giant_half": 0.9384055912267742,
+    "f_giant_tenth": 0.9580089777828286
+   }
+  },
+  "top_k_cut_off": {
+   "degree": {
+    "1": 13,
+    "10": 148,
+    "50": 1117,
+    "100": 2088
+   },
+   "betweenness": {
+    "1": 13,
+    "10": 674,
+    "50": 2527,
+    "100": 4367
+   },
+   "customer_cone": {
+    "1": 119,
+    "10": 383,
+    "50": 1235,
+    "100": 2567
+   },
+   "pagerank": {
+    "1": 13,
+    "10": 592,
+    "50": 1766,
+    "100": 3416
+   }
+  },
+  "articulation": {
+   "n": 1763,
+   "share_nodes": 0.10017614637195295,
+   "median_cut": 2.0,
+   "n_cut_ge_10": 173,
+   "top10": [
+    {
+     "asn": 8220,
+     "name": "Colt",
+     "country": "GB",
+     "degree": 1148,
+     "cut_off": 222,
+     "cut_off_no_external_link": 108
+    },
+    {
+     "asn": 1299,
+     "name": "Arelion (Twelve99)",
+     "country": "SE",
+     "degree": 1197,
+     "cut_off": 119,
+     "cut_off_no_external_link": 39
+    },
+    {
+     "asn": 8708,
+     "name": "DIGI RO",
+     "country": "RO",
+     "degree": 389,
+     "cut_off": 97,
+     "cut_off_no_external_link": 93
+    },
+    {
+     "asn": 29119,
+     "name": "Aire Networks",
+     "country": "ES",
+     "degree": 679,
+     "cut_off": 84,
+     "cut_off_no_external_link": 74
+    },
+    {
+     "asn": 15830,
+     "name": "Equinix",
+     "country": "NL",
+     "degree": 872,
+     "cut_off": 79,
+     "cut_off_no_external_link": 48
+    },
+    {
+     "asn": 16276,
+     "name": "OVHcloud",
+     "country": "FR",
+     "degree": 692,
+     "cut_off": 75,
+     "cut_off_no_external_link": 69
+    },
+    {
+     "asn": 12741,
+     "name": "Netia",
+     "country": "PL",
+     "degree": 917,
+     "cut_off": 74,
+     "cut_off_no_external_link": 71
+    },
+    {
+     "asn": 31027,
+     "name": "GlobalConnect (AS31027)",
+     "country": "DK",
+     "degree": 318,
+     "cut_off": 63,
+     "cut_off_no_external_link": 59
+    },
+    {
+     "asn": 30781,
+     "name": "Free Pro",
+     "country": "FR",
+     "degree": 223,
+     "cut_off": 62,
+     "cut_off_no_external_link": 44
+    },
+    {
+     "asn": 3320,
+     "name": "Deutsche Telekom",
+     "country": "DE",
+     "degree": 625,
+     "cut_off": 61,
+     "cut_off_no_external_link": 48
+    }
+   ]
+  }
+ },
+ "link_failures": {
+  "edges": 203806,
+  "share_peering": 0.8504852653994485,
+  "curves": {
+   "random": {
+    "S_at_10pct": 0.9547758395363373,
+    "S_at_50pct": 0.7073470083527474,
+    "f_50": 0.7279128190534135
+   },
+   "edge_betweenness": {
+    "S_at_10pct": 0.5402579692027956,
+    "S_at_50pct": 0.16228194783794533,
+    "f_50": 0.11282297871505255
+   },
+   "peering_first": {
+    "S_at_10pct": 0.999715892948463,
+    "S_at_50pct": 0.9986931075629297,
+    "f_50": 0.944157679361746
+   },
+   "transit_first": {
+    "S_at_10pct": 0.5804875277004375,
+    "S_at_50pct": 0.2387635661117109,
+    "f_50": 0.11326457513517757
+   }
+  },
+  "S_without_mlp": 0.9998863571793852,
+  "S_without_peering": 0.9860219330643787,
+  "S_without_transit": 0.25637820330700606,
+  "top_edge_betweenness_share_p2c": 0.373
+ },
+ "valley_free": {
+  "steps": {
+   "random": [
+    {
+     "f": 0,
+     "connected_pairs": 1.0,
+     "valley_free_pairs": 0.9511502443459484
+    },
+    {
+     "f": 0.005,
+     "connected_pairs": 0.9878768463382391,
+     "valley_free_pairs": 0.9412274122059325
+    },
+    {
+     "f": 0.01,
+     "connected_pairs": 0.9738079258486214,
+     "valley_free_pairs": 0.9299451073985681
+    },
+    {
+     "f": 0.02,
+     "connected_pairs": 0.9390219798634195,
+     "valley_free_pairs": 0.8935076713262871
+    },
+    {
+     "f": 0.05,
+     "connected_pairs": 0.8611937671375172,
+     "valley_free_pairs": 0.8215460847823616
+    },
+    {
+     "f": 0.1,
+     "connected_pairs": 0.7420250175519005,
+     "valley_free_pairs": 0.6910178429366973
+    }
+   ],
+   "degree_adaptive": [
+    {
+     "f": 0,
+     "connected_pairs": 1.0,
+     "valley_free_pairs": 0.9511502443459484
+    },
+    {
+     "f": 0.005,
+     "connected_pairs": 0.7835112210274012,
+     "valley_free_pairs": 0.4899557904307308
+    },
+    {
+     "f": 0.01,
+     "connected_pairs": 0.6795722561207989,
+     "valley_free_pairs": 0.25723400386407547
+    },
+    {
+     "f": 0.02,
+     "connected_pairs": 0.46989477500106697,
+     "valley_free_pairs": 0.07493965223320832
+    },
+    {
+     "f": 0.05,
+     "connected_pairs": 0.002291583777893547,
+     "valley_free_pairs": 0.00016979202182066145
+    },
+    {
+     "f": 0.1,
+     "connected_pairs": 1.0119235134867803e-05,
+     "valley_free_pairs": 1.04557336060916e-05
+    }
+   ],
+   "betweenness": [
+    {
+     "f": 0,
+     "connected_pairs": 1.0,
+     "valley_free_pairs": 0.9511502443459484
+    },
+    {
+     "f": 0.005,
+     "connected_pairs": 0.5969930592702201,
+     "valley_free_pairs": 0.17537924764177748
+    },
+    {
+     "f": 0.01,
+     "connected_pairs": 0.4129186185344182,
+     "valley_free_pairs": 0.05906512103648143
+    },
+    {
+     "f": 0.02,
+     "connected_pairs": 0.21736237828915583,
+     "valley_free_pairs": 0.007553926582566201
+    },
+    {
+     "f": 0.05,
+     "connected_pairs": 0.03378713162763325,
+     "valley_free_pairs": 0.000746903057165587
+    },
+    {
+     "f": 0.1,
+     "connected_pairs": 0.002805792033212066,
+     "valley_free_pairs": 8.04636890555745e-05
+    }
+   ],
+   "customer_cone": [
+    {
+     "f": 0,
+     "connected_pairs": 1.0,
+     "valley_free_pairs": 0.9511502443459484
+    },
+    {
+     "f": 0.005,
+     "connected_pairs": 0.7723840855337939,
+     "valley_free_pairs": 0.20650426184793727
+    },
+    {
+     "f": 0.01,
+     "connected_pairs": 0.520744738767812,
+     "valley_free_pairs": 0.052803841345607457
+    },
+    {
+     "f": 0.02,
+     "connected_pairs": 0.24174440089384813,
+     "valley_free_pairs": 0.012206955335833618
+    },
+    {
+     "f": 0.05,
+     "connected_pairs": 0.05127860087670806,
+     "valley_free_pairs": 0.0012243436754176612
+    },
+    {
+     "f": 0.1,
+     "connected_pairs": 0.013303629923336429,
+     "valley_free_pairs": 0.0002602568473690192
+    }
+   ]
+  },
+  "samples": 500,
+  "intact_exact": 0.9579807898687485,
+  "intact_share_ases_below_90pct": 0.03960452298426047,
+  "intact_median": 0.9806227980452324,
+  "no_mlp_sampled": 0.949914876690533
+ },
+ "country": {
+  "n_countries": 34,
+  "edges": 462,
+  "density": 0.8235294117647058,
+  "share_links_crossborder": 0.6150751204576902,
+  "share_p2c_crossborder": 0.24369913363087425,
+  "share_p2p_crossborder": 0.6803627678355083,
+  "top_pairs": [
+   {
+    "pair": "DE-GB",
+    "links": 7715
+   },
+   {
+    "pair": "GB-NL",
+    "links": 6619
+   },
+   {
+    "pair": "GB-IT",
+    "links": 5992
+   },
+   {
+    "pair": "CH-DE",
+    "links": 5108
+   },
+   {
+    "pair": "FR-GB",
+    "links": 4862
+   },
+   {
+    "pair": "DE-FR",
+    "links": 3915
+   }
+  ],
+  "table": [
+   {
+    "country": "DE",
+    "n_ases": 2218,
+    "share_links_domestic": 0.1367,
+    "share_transit_domestic": 0.6798,
+    "transit_links_sold_abroad": 640,
+    "top_partner": "GB",
+    "betweenness_country_graph": 135.0,
+    "removal_disconnects": 143,
+    "removal_pt_share_still_connected": 0.9919
+   },
+   {
+    "country": "PL",
+    "n_ases": 2096,
+    "share_links_domestic": 0.3874,
+    "share_transit_domestic": 0.9451,
+    "transit_links_sold_abroad": 121,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 20,
+    "removal_pt_share_still_connected": 0.9839
+   },
+   {
+    "country": "GB",
+    "n_ases": 1693,
+    "share_links_domestic": 0.4319,
+    "share_transit_domestic": 0.5864,
+    "transit_links_sold_abroad": 1547,
+    "top_partner": "DE",
+    "betweenness_country_graph": 475.0,
+    "removal_disconnects": 311,
+    "removal_pt_share_still_connected": 0.9597
+   },
+   {
+    "country": "FR",
+    "n_ases": 1259,
+    "share_links_domestic": 0.1831,
+    "share_transit_domestic": 0.7566,
+    "transit_links_sold_abroad": 471,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 131,
+    "removal_pt_share_still_connected": 0.9839
+   },
+   {
+    "country": "IT",
+    "n_ases": 1056,
+    "share_links_domestic": 0.2402,
+    "share_transit_domestic": 0.8397,
+    "transit_links_sold_abroad": 262,
+    "top_partner": "GB",
+    "betweenness_country_graph": 32.0,
+    "removal_disconnects": 20,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "NL",
+    "n_ases": 955,
+    "share_links_domestic": 0.1192,
+    "share_transit_domestic": 0.7295,
+    "transit_links_sold_abroad": 702,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 161,
+    "removal_pt_share_still_connected": 0.9919
+   },
+   {
+    "country": "RO",
+    "n_ases": 896,
+    "share_links_domestic": 0.299,
+    "share_transit_domestic": 0.8879,
+    "transit_links_sold_abroad": 159,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 41,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "ES",
+    "n_ases": 892,
+    "share_links_domestic": 0.2586,
+    "share_transit_domestic": 0.846,
+    "transit_links_sold_abroad": 69,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 19,
+    "removal_pt_share_still_connected": 0.9839
+   },
+   {
+    "country": "CH",
+    "n_ases": 710,
+    "share_links_domestic": 0.1409,
+    "share_transit_domestic": 0.6828,
+    "transit_links_sold_abroad": 305,
+    "top_partner": "DE",
+    "betweenness_country_graph": 32.0,
+    "removal_disconnects": 52,
+    "removal_pt_share_still_connected": 0.9839
+   },
+   {
+    "country": "BG",
+    "n_ases": 655,
+    "share_links_domestic": 0.1234,
+    "share_transit_domestic": 0.8322,
+    "transit_links_sold_abroad": 84,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 24,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "SE",
+    "n_ases": 619,
+    "share_links_domestic": 0.1111,
+    "share_transit_domestic": 0.7059,
+    "transit_links_sold_abroad": 1654,
+    "top_partner": "GB",
+    "betweenness_country_graph": 32.0,
+    "removal_disconnects": 128,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "AT",
+    "n_ases": 605,
+    "share_links_domestic": 0.1237,
+    "share_transit_domestic": 0.7341,
+    "transit_links_sold_abroad": 119,
+    "top_partner": "DE",
+    "betweenness_country_graph": 121.0,
+    "removal_disconnects": 30,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "CZ",
+    "n_ases": 565,
+    "share_links_domestic": 0.1714,
+    "share_transit_domestic": 0.7757,
+    "transit_links_sold_abroad": 63,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 15,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "DK",
+    "n_ases": 311,
+    "share_links_domestic": 0.1023,
+    "share_transit_domestic": 0.7942,
+    "transit_links_sold_abroad": 125,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 11,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "FI",
+    "n_ases": 281,
+    "share_links_domestic": 0.181,
+    "share_transit_domestic": 0.8042,
+    "transit_links_sold_abroad": 52,
+    "top_partner": "GB",
+    "betweenness_country_graph": 32.0,
+    "removal_disconnects": 13,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "NO",
+    "n_ases": 275,
+    "share_links_domestic": 0.1741,
+    "share_transit_domestic": 0.8084,
+    "transit_links_sold_abroad": 42,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 10,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "SI",
+    "n_ases": 259,
+    "share_links_domestic": 0.4032,
+    "share_transit_domestic": 0.8973,
+    "transit_links_sold_abroad": 34,
+    "top_partner": "AT",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 4,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "BE",
+    "n_ases": 245,
+    "share_links_domestic": 0.0614,
+    "share_transit_domestic": 0.4902,
+    "transit_links_sold_abroad": 110,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 24,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "LV",
+    "n_ases": 243,
+    "share_links_domestic": 0.3649,
+    "share_transit_domestic": 0.6548,
+    "transit_links_sold_abroad": 31,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 6,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "HU",
+    "n_ases": 235,
+    "share_links_domestic": 0.4888,
+    "share_transit_domestic": 0.8431,
+    "transit_links_sold_abroad": 25,
+    "top_partner": "AT",
+    "betweenness_country_graph": 32.0,
+    "removal_disconnects": 4,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "GR",
+    "n_ases": 207,
+    "share_links_domestic": 0.1098,
+    "share_transit_domestic": 0.7357,
+    "transit_links_sold_abroad": 25,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 9,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "SK",
+    "n_ases": 190,
+    "share_links_domestic": 0.1751,
+    "share_transit_domestic": 0.7774,
+    "transit_links_sold_abroad": 106,
+    "top_partner": "AT",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 28,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "IE",
+    "n_ases": 163,
+    "share_links_domestic": 0.0368,
+    "share_transit_domestic": 0.4474,
+    "transit_links_sold_abroad": 21,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 2,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "LT",
+    "n_ases": 163,
+    "share_links_domestic": 0.0729,
+    "share_transit_domestic": 0.5815,
+    "transit_links_sold_abroad": 100,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 26,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "EE",
+    "n_ases": 162,
+    "share_links_domestic": 0.147,
+    "share_transit_domestic": 0.3177,
+    "transit_links_sold_abroad": 59,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 12,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "HR",
+    "n_ases": 140,
+    "share_links_domestic": 0.4062,
+    "share_transit_domestic": 0.7733,
+    "transit_links_sold_abroad": 19,
+    "top_partner": "HU",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 5,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "PT",
+    "n_ases": 124,
+    "share_links_domestic": 0.0709,
+    "share_transit_domestic": 0.7299,
+    "transit_links_sold_abroad": 27,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 5,
+    "removal_pt_share_still_connected": null
+   },
+   {
+    "country": "CY",
+    "n_ases": 106,
+    "share_links_domestic": 0.0353,
+    "share_transit_domestic": 0.3317,
+    "transit_links_sold_abroad": 13,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 3,
+    "removal_pt_share_still_connected": 0.9919
+   },
+   {
+    "country": "LU",
+    "n_ases": 99,
+    "share_links_domestic": 0.0327,
+    "share_transit_domestic": 0.5412,
+    "transit_links_sold_abroad": 92,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 24,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "IS",
+    "n_ases": 69,
+    "share_links_domestic": 0.0358,
+    "share_transit_domestic": 0.8286,
+    "transit_links_sold_abroad": 9,
+    "top_partner": "GB",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 2,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "EU",
+    "n_ases": 52,
+    "share_links_domestic": 0.005,
+    "share_transit_domestic": 0.0308,
+    "transit_links_sold_abroad": 337,
+    "top_partner": "SE",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 93,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "MT",
+    "n_ases": 31,
+    "share_links_domestic": 0.3594,
+    "share_transit_domestic": 0.5111,
+    "transit_links_sold_abroad": 3,
+    "top_partner": "IT",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 1,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "LI",
+    "n_ases": 24,
+    "share_links_domestic": 0.0286,
+    "share_transit_domestic": 0.1356,
+    "transit_links_sold_abroad": 0,
+    "top_partner": "CH",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 0,
+    "removal_pt_share_still_connected": 1.0
+   },
+   {
+    "country": "AX",
+    "n_ases": 1,
+    "share_links_domestic": 0.0,
+    "share_transit_domestic": 0.0,
+    "transit_links_sold_abroad": 0,
+    "top_partner": "FI",
+    "betweenness_country_graph": 0.0,
+    "removal_disconnects": 0,
+    "removal_pt_share_still_connected": 1.0
+   }
+  ]
+ },
+ "portugal": {
+  "n_ases": 124,
+  "share_of_graph": 0.007045854878118075,
+  "degree_median": 2.0,
+  "deg1_share": 0.47580645161290325,
+  "internal_components": 17,
+  "internal_isolated": 14,
+  "provider_countries": {
+   "PT": 127,
+   "outside region": 35,
+   "GB": 13,
+   "SE": 5,
+   "NL": 5,
+   "DE": 4,
+   "PL": 4,
+   "IT": 3,
+   "ES": 3,
+   "CH": 3,
+   "FR": 2,
+   "EU": 1,
+   "RO": 1,
+   "DK": 1,
+   "CY": 1,
+   "LU": 1
+  },
+  "top_external_providers": {
+   "AS174": 17,
+   "AS6939": 4,
+   "AS3257": 3
+  },
+  "with_external_provider": 23,
+  "in_nucleus": [
+   6424,
+   50293
+  ],
+  "single_points_of_failure": [
+   {
+    "asn": 2860,
+    "name": "NOS",
+    "country": "PT",
+    "pt_ases_cut": 21
+   },
+   {
+    "asn": 15525,
+    "name": "MEO (AS15525)",
+    "country": "PT",
+    "pt_ases_cut": 9
+   },
+   {
+    "asn": 1930,
+    "name": "FCCN (RCTS)",
+    "country": "PT",
+    "pt_ases_cut": 4
+   },
+   {
+    "asn": 3243,
+    "name": "MEO (AS3243)",
+    "country": "PT",
+    "pt_ases_cut": 3
+   },
+   {
+    "asn": 12353,
+    "name": "Vodafone Portugal",
+    "country": "PT",
+    "pt_ases_cut": 3
+   },
+   {
+    "asn": 6424,
+    "name": "EDGOO Networks",
+    "country": "PT",
+    "pt_ases_cut": 2
+   }
+  ],
+  "top_by_degree": [
+   {
+    "asn": 6424,
+    "name": "EDGOO Networks",
+    "degree": 1161,
+    "n_customers": 17,
+    "n_peers": 1140
+   },
+   {
+    "asn": 50293,
+    "name": "",
+    "degree": 447,
+    "n_customers": 1,
+    "n_peers": 445
+   },
+   {
+    "asn": 8657,
+    "name": "MEO (AS8657)",
+    "degree": 82,
+    "n_customers": 4,
+    "n_peers": 75
+   },
+   {
+    "asn": 2860,
+    "name": "NOS",
+    "degree": 66,
+    "n_customers": 44,
+    "n_peers": 21
+   },
+   {
+    "asn": 205378,
+    "name": "",
+    "degree": 55,
+    "n_customers": 0,
+    "n_peers": 54
+   }
+  ],
+  "figure_pieces_left_out": 11
+ }
+}
