@@ -24,6 +24,19 @@
 \IEEEauthorblockN{Filipe Fernandes}
 \IEEEauthorblockA{ISCTE, Portugal}}
 
+% Repository link, centred under both authors.
+% \IEEEaftertitletext is IEEEtran's hook for full-width material after the
+% title block. Conference mode locks it out (it silently swallows its text),
+% so it is switched back on from the copy the class keeps for exactly this.
+% A second author row (\\ inside \author) was the obvious alternative, but it
+% lands under Filipe only and adds enough height to push Table I and Fig. 8
+% to later pages. The negative space tucks the link into the gap that is
+% already there below the affiliations.
+\makeatletter
+\let\IEEEaftertitletext\@IEEESAVECMDIEEEaftertitletext
+\makeatother
+\IEEEaftertitletext{\vspace{-5ex}\centering
+  \url{https://github.com/rodfer0x80/EU-ASes-Network-Resilience-Analysis}\par\vspace{1.5ex}}
 \maketitle
 
 \begin{abstract}
